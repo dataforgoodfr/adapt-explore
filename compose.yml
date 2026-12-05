@@ -16,9 +16,23 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production # required even in dev mode, "development" value throw an error
-      DATABASE_URL: '' # Avoid conflict between DATABASE_URL env var for the frontend and NocoDB
+      DATABASE_URL: "" # Avoid conflict between DATABASE_URL env var for the frontend and NocoDB
     ports:
-      - 3333:3333
+      - 8080:8080
     depends_on:
       db:
         condition: service_healthy
+  s3:
+    image: rustfs/rustfs:latest
+    ports:
+      - "9000:9000" # S3 API port
+      - "9001:9001" # Console port
+    environment:
+      - RUSTFS_ACCESS_KEY=${S3_ACCESS_KEY}
+      - RUSTFS_SECRET_KEY=${S3_SECRET_KEY}
+      - RUSTFS_CONSOLE_ENABLE=true
+    volumes:
+      - s3_data:/data
+    command: /data
+volumes:
+  s3_data:
