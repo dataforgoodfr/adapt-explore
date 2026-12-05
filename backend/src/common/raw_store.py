@@ -8,6 +8,8 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 from common import setting
 
+logger = logging.getLogger(__name__)
+
 def create_s3_client():
     """Initialise la connexion au stockage S3 (RustFS en local ou Cellar en prod)."""
     return boto3.client(
@@ -102,9 +104,9 @@ def save_raw_data(
         logger.error(
             f"Erreur de connexion S3 pour '{bucket_cible}/{cle_propre}' : {erreur_reseau}"
         )
-    except Exception as erreur_inattendue:
+    except Exception:
         logger.exception(
-            f"Erreur inattendue lors de l'enregistrement de '{cle_propre}' : {erreur_inattendue}"
+            f"Erreur inattendue lors de l'enregistrement de '{cle_propre}'"
         )
 
     return None
