@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Utiliser l’eau de pluie pour des usages domestiques dans les bâtiments (WC, nettoyage, arrosage, ...)",
+  "description_initiative": "L'initiative vise à utiliser l'eau de pluie pour des usages domestiques dans les bâtiments, notamment pour les WC, le nettoyage, l'arrosage, etc. Elle permet de réduire la consommation d'eau potable et de gérer durablement les ressources hydriques. Des systèmes comme Kipopluie sont présentés comme des solutions pour stocker et utiliser l'eau de pluie récupérée.",
+  "lien_ressource": "https://www.adaptaville.fr/utiliser-l-eau-de-pluie-pour-des-usages-domestiques-dans-les-batiments-wc-nettoyage-arrosage",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Sécheresse"
+  ],
+  "domaine": [
+    "Eau",
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Soprema",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative est déployée dans plusieurs collèges de Gironde, notamment le collège Jacques Ellul et le collège Belcier, avec des résultats positifs en termes d'économie d'eau potable.",
+  "email_createur": null
+}

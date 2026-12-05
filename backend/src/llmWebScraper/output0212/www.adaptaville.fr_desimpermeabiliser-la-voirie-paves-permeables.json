@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Désimperméabiliser la voirie : les pavés perméables",
+  "description_initiative": "Les pavés perméables permettent d’infiltrer les eaux pluviales à travers la voirie grâce à la perméabilité de leurs joints ou à la porosité de leur structure. Ils sont adaptés à des voies carrossables à faible affluence, à des zones de stationnement ou des voies piétonnes. Cette initiative vise à réduire le risque d’inondation, à alimenter les nappes phréatiques et à diminuer la pollution des nappes et des cours d’eau.",
+  "lien_ressource": "https://www.adaptaville.fr/desimpermeabiliser-la-voirie-paves-permeables",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93200"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a été mise en œuvre dans le centre-ville du Pré-Saint-Gervais et illustre l'adaptation des espaces publics aux aléas climatiques.",
+  "email_createur": null
+}

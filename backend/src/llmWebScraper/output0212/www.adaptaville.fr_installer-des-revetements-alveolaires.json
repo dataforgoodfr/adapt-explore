@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Installer des revêtements alvéolaires pour infiltrer les eaux pluviales dans les parkings",
+  "description_initiative": "Les revêtements en alvéoles, généralement comblés avec du gazon ou du gravier, permettent de rendre perméables des parkings, des voies pompiers ou encore des plateformes de tramway. Ils permettent de désengorger les réseaux d’assainissement en cas de fortes pluies et contribuent à restaurer le cycle naturel de l’eau. Ils réduisent également l’îlot de chaleur urbain grâce au gazon.",
+  "lien_ressource": "https://www.adaptaville.fr/installer-des-revetements-alveolaires",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Agence Parisienne du Climat (APC)",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "56 - Morbihan",
+    "code_postal": "56000"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a été testée dans plusieurs parkings, notamment celui du Décathlon de Vannes, et a montré des résultats positifs en termes de gestion des eaux pluviales et de réduction de l’îlot de chaleur urbain.",
+  "email_createur": null
+}

@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Récupérateurs d’eau de pluie : panorama des solutions disponibles",
+  "description_initiative": "Les récupérateurs d’eau de pluie permettent de stocker et réutiliser les eaux pluviales pour des usages domestiques, comme l’arrosage des espaces verts ou l’alimentation des WC, sous certaines conditions. Souvent, ces dispositifs sont reliés directement à l’évacuation d’eau des toitures pour augmenter la surface de collecte d’eau de pluie.",
+  "lien_ressource": "https://www.adaptaville.fr/recuperateurs-d-eau-de-pluie-panorama-des-solutions-disponibles",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Sécheresse"
+  ],
+  "domaine": [
+    "Eau"
+  ],
+  "type_porteur": [
+    "Association/Fédération"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L’initiative propose un panorama des solutions de récupération d’eau de pluie, avec des exemples concrets et des retours d’expérience.",
+  "email_createur": null
+}

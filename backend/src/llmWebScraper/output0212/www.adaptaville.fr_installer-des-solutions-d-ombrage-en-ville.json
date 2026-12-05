@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Installer des solutions d’ombrage en ville",
+  "description_initiative": "Installer des pergolas, voiles d’ombrage ou autres types d’ombrières permet de réduire le stress thermique ressenti par les usagers en ville. Ces solutions agissent efficacement en générant de l’ombre et en limitant l’apport solaire sur l’environnement proche.",
+  "lien_ressource": "https://www.adaptaville.fr/installer-des-solutions-d-ombrage-en-ville",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat (APC-Paris)",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "La Ville de Paris a développé un plan ombre pour compléter l’ombrage naturel par des dispositifs pérennes ou provisoires. Des ombrières ont été installées sur des places et des espaces publics, avec des retours positifs sur l’attractivité et le confort thermique.",
+  "email_createur": null
+}

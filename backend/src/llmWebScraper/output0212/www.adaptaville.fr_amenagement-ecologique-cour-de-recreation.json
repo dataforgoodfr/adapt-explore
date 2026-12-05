@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Aménager les cours d’école en îlots de fraîcheur : l’exemple du projet Oasis",
+  "description_initiative": "Le programme des « Cours Oasis » vise à transformer les cours de récréation des écoles et collèges parisiens, en les aménageant de façon écologique afin de les transformer en îlots de fraîcheur. L’ambition du programme est d’agir sur le bien-être des enfants et des adolescent·es tout en luttant contre et en s’adaptant au changement climatique. Le projet de « cours Oasis » s’inscrit dans la stratégie de résilience de la Ville de Paris, élaborée en 2017 et a vocation à transformer l’ensemble des cours d’écoles et des collèges de la Ville de Paris d’ici à 2040-2050.",
+  "lien_ressource": "https://www.adaptaville.fr/amenagement-ecologique-cour-de-recreation",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet Oasis permet de renforcer le maillage parisien en îlots de fraîcheur. L’ouverture des cours au public assure un accès à ces espaces à un maximum d’usager·ères.",
+  "email_createur": null
+}

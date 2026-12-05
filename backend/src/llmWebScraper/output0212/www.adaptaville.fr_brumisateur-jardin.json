@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Installer des brumisateurs en ville",
+  "description_initiative": "Les brumisateurs se développent progressivement dans l’espace urbain. Pouvant être pilotés à distance, ludiques et couplés avec d’autres aménagements, ces installations constituent une solution efficace pour améliorer le confort thermique des usagers lors de fortes chaleurs.",
+  "lien_ressource": "https://www.adaptaville.fr/brumisateur-jardin",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75012"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les brumisateurs urbains permettent de rafraîchir les usagers en abaissant la température de l’air et la température ressentie. Ils sont efficaces à moins d’un mètre et peuvent être couplés à d’autres aménagements comme des voiles d’ombrage.",
+  "email_createur": "contact@adaptaville.fr"
+}

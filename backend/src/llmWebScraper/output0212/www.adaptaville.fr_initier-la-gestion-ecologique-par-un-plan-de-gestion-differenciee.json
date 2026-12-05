@@ -1,0 +1,29 @@
+{
+  "titre_initiative": "Gestion écologique des espaces verts",
+  "description_initiative": "Plaine Commune a mis en place une gestion écologique des espaces verts, accompagnée par des formations collectives, des visites de terrain, et une communication claire. Cette initiative vise à réduire l'entretien intensif, à favoriser la biodiversité, et à améliorer la qualité de vie des agents et des usagers.",
+  "lien_ressource": "https://www.adaptaville.fr/initier-la-gestion-ecologique-par-un-plan-de-gestion-differenciee",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Sécheresse",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Forêt et biodiversité"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Plaine Commune",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93000"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L'initiative inclut des formations, des visites de terrain, et une communication claire pour accompagner les agents et les usagers.",
+  "email_createur": null
+}

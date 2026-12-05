@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Créer des îlots de fraîcheur modulaires pour atténuer l'effet d'îlot de chaleur urbain",
+  "description_initiative": "Le projet Vision à Cenon, en Gironde, a permis l'installation d'un îlot de fraîcheur constitué de modules urbains déplaçables et démontables. L'expérimentation s'est tenue à l'été 2020 sur une place minérale de la Ville avec une forte fréquentation, notamment les jours de marché. La solution combine évapotranspiration des plantes, ombre et brumisation pour réduire localement la température ambiante de 2 à 4 °C.",
+  "lien_ressource": "https://www.adaptaville.fr/ilot-de-chaleur-urbain",
+  "type_initiative": [
+    "attenuation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Atelier Colin et Poli Paysages, Agence de l’eau, Bordeaux Métropole, Ville de Cenon",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "33 - Gironde",
+    "code_postal": "33150"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "L'expérience a été très positive, avec une réduction des températures du sol de jusqu’à 20 °C par rapport à un espace minéral nu, et un gain de 2 °C de température ambiante sous le végétal associé à un kiosque brumisant.",
+  "email_createur": null
+}

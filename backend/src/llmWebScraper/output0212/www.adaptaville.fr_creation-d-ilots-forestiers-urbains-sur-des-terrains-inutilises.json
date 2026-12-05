@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Créer des îlots forestiers urbains sur des terrains inutilisés avec du financement public-privé et protégés par des Obligations Réelles Environnementales (O.R.E.)",
+  "description_initiative": "L'initiative vise à créer des îlots forestiers urbains sur des terrains inutilisés, en utilisant un financement public-privé et en protégeant les espaces végétalisés grâce à des contrats Obligations Réelles Environnementales (O.R.E.). Cette approche permet de renaturer des terrains inutilisés, de favoriser la biodiversité et de lutter contre les effets des canicules et des inondations.",
+  "lien_ressource": "https://www.adaptaville.fr/creation-d-ilots-forestiers-urbains-sur-des-terrains-inutilises",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Treeseve",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "77 - Seine-et-Marne",
+    "code_postal": "77500"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L'initiative a été déployée dans plusieurs villes de France, notamment Chelles, Laon, Mulhouse, etc. Elle repose sur une collaboration entre collectivités locales et des entreprises locales pour le financement et la réalisation des projets.",
+  "email_createur": null
+}

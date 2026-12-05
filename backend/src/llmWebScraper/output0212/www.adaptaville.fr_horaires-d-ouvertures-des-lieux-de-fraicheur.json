@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Aménager les horaires d’ouvertures des lieux de fraîcheur lors d’une canicule",
+  "description_initiative": "Élargir les horaires d’ouvertures des parcs et jardins, piscines, quais et autres lieux frais en période de vagues de chaleur afin d’offrir aux habitant·es des îlots de fraîcheur nocturnes.",
+  "lien_ressource": "https://www.adaptaville.fr/horaires-d-ouvertures-des-lieux-de-fraicheur",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "La Ville de Paris a mis en place cette initiative depuis 2016 et l’a réitérée chaque année. Elle a ouvert de nouveaux parcs et jardins toute la nuit, avec des animations et des mesures de sécurité.",
+  "email_createur": null
+}

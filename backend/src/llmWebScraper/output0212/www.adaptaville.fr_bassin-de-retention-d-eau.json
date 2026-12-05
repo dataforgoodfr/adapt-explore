@@ -1,0 +1,29 @@
+{
+  "titre_initiative": "Bocage Urbain : un bassin de rétention enterré et connecté à un bac végétal",
+  "description_initiative": "Bocage Urbain est un aménagement paysager modulaire proposé par la start-up Vertuo. Cette solution esthétique et fonctionnelle permet d’améliorer la gestion des eaux pluviales et d’apporter de la végétation en milieu urbain.",
+  "lien_ressource": "https://www.adaptaville.fr/bassin-de-retention-d-eau",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur",
+    "Sécheresse"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "VERTUO",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette solution permet de restaurer le cycle naturel de l'eau, d'éviter de surcharger les réseaux d'eau en période de fortes pluies, et d'assurer l'irrigation de modules végétalisés, même en période de sécheresse.",
+  "email_createur": "baptiste@vertuo.city"
+}

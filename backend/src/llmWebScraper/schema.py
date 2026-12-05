@@ -6,20 +6,16 @@ Created on Fri Nov 20 08:37:09 2026
 @author: pierre
 """
 
-from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from typing import Literal
+from pydantic import BaseModel, EmailStr, Field, HttpUrl, model_validator
 
-# Définition des nomenclatures fermées (génère des contraintes enum strictes)
-TypeInitiativeEnum = Literal[
-    "Outil ou service",
-    "Initiative de terrain",
-    "Source d'information",
-    "Guide ou méthode",
-    "Entreprise",
+TypeInitiative = Literal[
+    "adaptation",
+    "attenuation",
+    "sensibilisation",
 ]
 
-AleaEnum = Literal[
-    "Transversal",
+Alea = Literal[
     "Canicule et chaleur",
     "Sécheresse",
     "Inondation pluviale",
@@ -30,27 +26,11 @@ AleaEnum = Literal[
     "Tempête et vent violent",
     "Mouvement de terrain",
     "Grêle",
+    "Transverse",
     "Autre",
 ]
 
-TypePorteurEnum = Literal[
-    "Collectivité",
-    "Entreprise",
-    "État et opérateur public",
-    "Association",
-    "Recherche",
-    "Mixte",
-    "Autre",
-]
-
-MaturiteEnum = Literal[
-    "Déployé et évalué avec résultats",
-    "Déployé",
-    "Expérimentation",
-    "Idée",
-]
-
-DomainEnum = Literal[
+Domaine = Literal[
     "Bâtiment",
     "Espace public et urbanisme",
     "Eau",
@@ -61,58 +41,59 @@ DomainEnum = Literal[
     "Économie et emploi",
     "Culture et patrimoine",
     "Gouvernance et organisation",
+    "Transverse",
+    "Autre",
+]
+
+TypePorteur = Literal[
+    "Collectivité territoriale",
+    "Entreprise porteuse",
+    "Association/Fédération",
+    "Acteur de la recherche",
+    "Porteur mixte",
+    "État et opérateur public",
+    "Autre",
+]
+
+Maturite = Literal[
+    "Déployé et évalué avec résultats",
+    "Déployé",
+    "Expérimentation",
+    "Idée",
 ]
 
 
+class Localisation(BaseModel):
+    pays: str = Field(..., description="Nom du pays (ex : France, Belgique, Suisse)")
+    code_departement: str | None = Field(
+        default=None,
+        pattern=r"^(2A|2B|[0-9]{2,3}) - .+$",
+    )
+    code_postal: str | None = Field(
+        default=None,
+        pattern=r"^[0-9]{5}$",
+    )
+
+    #@model_validator(mode="after")
+    #def valider_france(self) -> "Localisation":
+    #    if self.pays == "France":
+    #        if not self.code_departement or not self.code_postal:
+    #            raise ValueError(
+    #                "code_departement et code_postal sont obligatoires pour la France."
+    #            )
+    #    return self
+
+
 class FicheInitiative(BaseModel):
-    Url: Optional[str] = Field(
-        default=None,
-        description="URL source de la page web de l'initiative.",
-    )
-    Type_Initiative: Optional[TypeInitiativeEnum] = Field(
-        default=None,
-        description="Catégorie de l'initiative selon la nomenclature autorisée, ou null si absent.",
-    )
-    Lien_image: Optional[str] = Field(
-        default=None,
-        description="URL complète d'une image pertinente illustrant l'initiative, ou null si absente.",
-    )
-    Description: Optional[str] = Field(
-        default=None,
-        description="Description synthétique et fidèle de l'initiative basée uniquement sur l'article.",
-    )
-    Aleas: list[AleaEnum] = Field(
-        default_factory=list,
-        description=(
-            "Liste des aléas climatiques auxquels l'initiative cherche réellement à répondre. "
-            "Retourne une liste vide [] si aucun aléa n'est identifiable."
-        ),
-    )
-    Type_Porteur_Initiative: Optional[TypePorteurEnum] = Field(
-        default=None,
-        description="Catégorie de l'organisme porteur selon la nomenclature, ou null si absent.",
-    )
-    Nom_porteur: Optional[str] = Field(
-        default=None,
-        description="Nom exact de l'organisme qui porte l'initiative, ou null si absent.",
-    )
-    Localisation: list[str] = Field(
-        default_factory=list,
-        description="Liste des territoires géographiques concernés (communes, départements, régions, pays). Liste vide [] si absent.",
-    )
-    Maturite: Optional[MaturiteEnum] = Field(
-        default=None,
-        description="Niveau de maturité de l'initiative selon la nomenclature, ou null si non précisé.",
-    )
-    Commentaires: Optional[str] = Field(
-        default=None,
-        description="Informations complémentaires utiles (partenaires, financements, dates clés), ou null si rien à ajouter.",
-    )
-    email: Optional[str] = Field(
-        default=None,
-        description="Adresse e-mail de contact trouvée dans la page, ou null si absente.",
-    )
-    Domain: Optional[DomainEnum] = Field(
-        default=None,
-        description="Domaine thématique principal de l'initiative, ou null si absent.",
-    )
+    titre_initiative: str = Field(..., title="Titre de l'initiative")
+    description_initiative: str = Field(..., title="Description de l'initiative")
+    lien_ressource: HttpUrl | None = None
+    type_initiative: list[TypeInitiative] = Field(..., min_length=1)
+    aleas: list[Alea] = Field(..., min_length=1)
+    domaine: list[Domaine] | None = None
+    type_porteur: list[TypePorteur] | None = None
+    nom_porteur: str
+    localisation: Localisation
+    maturite: Maturite | None = None
+    commentaire: str | None = None
+    email_createur: EmailStr | None = None

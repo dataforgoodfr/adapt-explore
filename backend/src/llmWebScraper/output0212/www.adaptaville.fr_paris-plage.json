@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Paris Plage : rafraîchir les usagers de l'espace public en période estivale",
+  "description_initiative": "Paris Plage est une opération née en 2002 suite à la piétonisation des berges de Seine, qui a vocation à transformer les quais de Seine et du canal de la Villette en espace de détente et de loisirs. Avec la canicule de 2003 et l'affirmation de besoin de rafraîchissements de l'espace public, de nouveaux dispositifs ont été inclus dans l’opération pour permettre le rafraîchissement des usagers : parasols, voiles d’ombrage, brumisateurs, fontaines…",
+  "lien_ressource": "https://www.adaptaville.fr/paris-plage",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "L'opération s'est exportée sous d'autres formes et dans d'autres villes et pays : Séville, Milan, Bruxelles, Prague, mais également dans d'autres villes de France ou encore de la métropole du Grand Paris : (Rosny, Saint-Ouen, la Courneuve).",
+  "email_createur": null
+}

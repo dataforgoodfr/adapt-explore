@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Désimperméabiliser la voirie : la résine drainante pour aménager les voies piétonnes et cyclables",
+  "description_initiative": "Les revêtements de sol à base de résine drainante permettent d’infiltrer les eaux pluviales au travers de la voirie grâce à leur perméabilité. Ils sont adaptés principalement aux cheminements piétons et modes doux, ainsi qu’au marquage de voirie.",
+  "lien_ressource": "https://www.adaptaville.fr/desimpermeabiliser-la-voirie-agir-sur-les-amenagements-pietons",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Inondation fluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Perpignan Méditerranée Métropole",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "66 - Pyrénées-Orientales",
+    "code_postal": "66000"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Un revêtement perméable permet à l’eau de pluie de s’infiltrer directement dans le sol naturel au travers de la voirie. Désimperméabiliser les sols d’une partie de l’espace public répond à plusieurs enjeux : réduire le risque d’inondation, alimenter les nappes phréatiques, diminuer la pollution des nappes et des cours d’eau.",
+  "email_createur": null
+}

@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Adopter de nouveaux réflexes dans les écoles pendant les canicules",
+  "description_initiative": "La Ville de Grenoble a initié un programme visant à informer et former les personnels des établissements recevant des enfants aux bons gestes à adopter en cas de canicule. Cette initiative vise à améliorer le confort thermique dans les bâtiments et à préserver la santé des enfants en adoptant des gestes simples et efficaces.",
+  "lien_ressource": "https://www.adaptaville.fr/canicule-ecole",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Santé et social",
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Grenoble",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "38 - Isère",
+    "code_postal": "38000"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a été lancée à Grenoble en 2020 et vise à se poursuivre ces prochaines années pour garantir des changements d’habitudes pérennes.",
+  "email_createur": null
+}

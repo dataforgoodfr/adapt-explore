@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Végétaliser une dalle à l'occasion de la réfection d'étanchéité",
+  "description_initiative": "Le bailleur social Paris Habitat a décidé de végétaliser une dalle en pied d'immeuble lors des travaux d'étanchéité. L'initiative vise à rafraîchir l'espace public, améliorer le cadre de vie et gérer les eaux pluviales. Des plantes résistantes ont été choisies, et des cuves de récupération d'eau pluviale ont été installées. Une bordure d'évaporation a également été expérimentée pour rafraîchir l'espace lors des canicules.",
+  "lien_ressource": "https://www.adaptaville.fr/vegetaliser-une-dalle-pendant-les-travaux-d-etancheite",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Paris Habitat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75012"
+  },
+  "maturite": "Expérimentation",
+  "commentaire": "L'initiative a été menée en collaboration avec l'agence d'architecture et de paysage LandFabrik et la Brasserie des Regards. Elle inclut des échanges de services locaux et une sensibilisation des habitants.",
+  "email_createur": null
+}

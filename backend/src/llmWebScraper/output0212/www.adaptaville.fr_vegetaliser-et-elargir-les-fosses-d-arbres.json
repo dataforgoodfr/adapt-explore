@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Créer des arbres de pluie alimentés par les eaux de ruissellement",
+  "description_initiative": "Les fosses de plantation d'arbres et les espaces entre les arbres peuvent être conçus comme des espaces perméables pour y infiltrer les eaux de ruissellement, et ainsi éviter de saturer les réseaux d’assainissement en cas de fortes pluies. Une bonne conception et un entretien adapté peuvent améliorer le développement des arbres, qui contribuent à apporter de l’ombre en ville.",
+  "lien_ressource": "https://www.adaptaville.fr/vegetaliser-et-elargir-les-fosses-d-arbres",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "92 - Hauts-de-Seine",
+    "code_postal": "92200"
+  },
+  "maturite": "Déployé",
+  "commentaire": "Cette initiative vise à gérer les eaux pluviales en ville, à rafraîchir l'espace public via l'évapotranspiration et à favoriser la biodiversité.",
+  "email_createur": null
+}

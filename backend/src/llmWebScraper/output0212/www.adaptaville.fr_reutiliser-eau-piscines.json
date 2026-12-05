@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Réutilisation des eaux de piscines pour l'entretien des voiries et des marchés",
+  "description_initiative": "La Ville de Saint-Mandé a lancé un projet de réutilisation des eaux de piscines pour l'entretien des voiries et des marchés. L'eau est récupérée via une cuve de 30 m³ installée sous un trottoir et utilisée pour le lavage des voiries et l'entretien des marchés. Ce projet pilote vise à réduire la consommation d'eau potable et à atténuer les impacts liés à la gestion des eaux usées.",
+  "lien_ressource": "https://www.adaptaville.fr/reutiliser-eau-piscines",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Sécheresse"
+  ],
+  "domaine": [
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Saint-Mandé",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "94 - Val-de-Marne",
+    "code_postal": "94100"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet a été lancé en avril 2025 et mis en service en septembre 2025. Il a permis de réduire la consommation d'eau potable et de limiter les rejets vers l'assainissement.",
+  "email_createur": null
+}

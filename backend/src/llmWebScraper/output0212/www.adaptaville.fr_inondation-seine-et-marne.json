@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Acculturer les citoyen·nes au risque inondation dans le bassin de la Seine",
+  "description_initiative": "EPISEINE est un dispositif d’information préventive et d’acculturation au risque des inondations du bassin de la Seine. Il s’appuie sur la mise en œuvre d’actions de sensibilisation à l’échelle locale, menées par des acteur·rices relais (citoyen·nes, associations, collectivités territoriales, entreprises).",
+  "lien_ressource": "https://www.adaptaville.fr/inondation-seine-et-marne",
+  "type_initiative": [
+    "sensibilisation"
+  ],
+  "aleas": [
+    "Inondation fluviale"
+  ],
+  "domaine": [
+    "Eau",
+    "Mobilité et infrastructures"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Porteur mixte"
+  ],
+  "nom_porteur": "Établissement public territorial de bassin (EPTB) Seine Grands Lacs",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "EPISEINE est un dispositif de sensibilisation gratuit qui a pour objectif d’acculturer les citoyen·nes et tous les acteurs du bassin de la Seine au risque inondation. Il se décline via un site internet, des ressources pédagogiques, des formations et des animations sur les réseaux sociaux.",
+  "email_createur": "elise.aleveque@seinegrandslacs.fr"
+}

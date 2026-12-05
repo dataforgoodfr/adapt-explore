@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Film solaire : réduire l’apport solaire des vitres dans les bâtiments",
+  "description_initiative": "Le film solaire se pose directement sur les fenêtres existantes et est utilisé pour réduire l’apport énergétique des rayons de soleil à travers les vitres. Il peut participer à l’amélioration du confort thermique d’été dans les bâtiments vitrés.",
+  "lien_ressource": "https://www.adaptaville.fr/film-solaire-reduire-l-apport-solaire-des-vitres-dans-les-batiments",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "AdaptaVille",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Expérimentation",
+  "commentaire": "Le film solaire est une solution d'adaptation au changement climatique visant à réduire l'apport solaire des vitres dans les bâtiments, améliorant ainsi le confort thermique d'été.",
+  "email_createur": null
+}

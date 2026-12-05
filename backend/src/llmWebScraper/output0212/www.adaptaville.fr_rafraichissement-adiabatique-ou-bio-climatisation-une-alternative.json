@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Rafraîchissement adiabatique (ou bio-climatisation) : une alternative à la climatisation",
+  "description_initiative": "Le rafraîchissement adiabatique est une alternative à la climatisation : en utilisant le phénomène naturel qu'est l'évaporation, il permet de rafraîchir une ou plusieurs pièces de quelques degrés. Cette solution est particulièrement adaptée aux climats secs et aux milieux urbains.",
+  "lien_ressource": "https://www.adaptaville.fr/rafraichissement-adiabatique-ou-bio-climatisation-une-alternative",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "AdaptaVille",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative propose une solution de rafraîchissement adiabatique qui permet de réduire la consommation d'énergie et d'éviter le rejet de chaleur ou de fluides frigorigènes. Elle est utilisée dans des bâtiments tertiaires et résidentiels, notamment dans des crèches et des logements sociaux.",
+  "email_createur": null
+}

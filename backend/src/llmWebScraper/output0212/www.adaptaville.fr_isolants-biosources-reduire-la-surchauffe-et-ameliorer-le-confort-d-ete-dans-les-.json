@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Rénovation de l’école Maternelle Bois Perrier à Rosny-sous-Bois avec ITE paille",
+  "description_initiative": "La ville de Rosny-sous-Bois a rénové l’école maternelle Bois Perrier avec une isolation par l’extérieur en paille vivace (Thinopyrum intermedium) biologique, complétée par de la paille de blé. Cette rénovation a permis de réduire significativement les émissions de GES et d’améliorer le confort thermique en réduisant la surchauffe et les dépenses de chauffage.",
+  "lien_ressource": "https://www.adaptaville.fr/isolants-biosources-reduire-la-surchauffe-et-ameliorer-le-confort-d-ete-dans-les-batiments",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Rosny-sous-Bois",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93190"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L’initiative a permis une réduction de 90 % des consommations énergétiques et une réduction de 35 % des émissions de GES par rapport à un bâtiment de référence.",
+  "email_createur": null
+}

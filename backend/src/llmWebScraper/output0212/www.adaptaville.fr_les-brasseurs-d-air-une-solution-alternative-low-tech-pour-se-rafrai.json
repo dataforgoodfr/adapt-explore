@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Les brasseurs d’air : une solution alternative low-tech pour se rafraîchir efficacement à l’intérieur d’un bâtiment",
+  "description_initiative": "Les brasseurs d’air sont des ventilateurs de plafond plus puissants capables de mouvoir un volume d’air supérieur. Ils améliorent le confort thermique d’été en stimulant l’évapotranspiration et en évacuant la chaleur du corps. Utilisés dans les territoires ultra-marins, ils sont peu répandus en France hexagonale mais offrent une alternative économique et sobre à la climatisation.",
+  "lien_ressource": "https://www.adaptaville.fr/les-brasseurs-d-air-une-solution-alternative-low-tech-pour-se-rafrai",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Association/Fédération"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les brasseurs d’air sont utilisés dans des écoles et des bureaux, notamment à Rosny-sous-Bois et dans des écoles d’Aix-en-Provence. Ils sont également couplés à d’autres systèmes actifs comme le rafraîchissement adiabatique.",
+  "email_createur": null
+}

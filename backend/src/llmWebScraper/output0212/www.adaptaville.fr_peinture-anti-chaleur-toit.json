@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Peintures anti-chaleur en toiture pour améliorer le confort thermique",
+  "description_initiative": "Les peintures réflectives ou Cool Roof sont des solutions d'adaptation visant à réduire la surchauffe des bâtiments en été. Elles fonctionnent sur le principe de l'albédo pour limiter l'apport thermique et améliorer le confort thermique intérieur. Ces peintures peuvent être appliquées sur divers supports de toiture et sont particulièrement utiles pour les bâtiments mal isolés ou en attente de rénovation.",
+  "lien_ressource": "https://www.adaptaville.fr/peinture-anti-chaleur-toit",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Agence Parisienne du Climat / Adaptaville",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les peintures anti-chaleur sont appliquées sur des toitures de bâtiments tertiaires, résidentiels et logistiques. Elles réduisent la température intérieure et l'usage de la climatisation. Des retours d'expérience sont disponibles pour des bâtiments comme le gymnase Berlemont, la péniche Hôpital Adamant, et des immeubles de Paris Habitat.",
+  "email_createur": null
+}

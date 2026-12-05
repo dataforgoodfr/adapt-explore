@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Installer des protections solaires mobiles extérieures",
+  "description_initiative": "Installer des protections solaires mobiles extérieures (stores, volets, persiennes, etc.) permet d'améliorer le confort d'été en réduisant les apports solaires et la surchauffe des bâtiments. Ces protections peuvent être manuelles, motorisées ou automatisées pour optimiser leur utilisation selon les conditions météorologiques et les besoins des occupants.",
+  "lien_ressource": "https://www.adaptaville.fr/installer-des-protections-solaires-mobiles-exterieures",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a été testée et déployée dans plusieurs écoles de Poissy, avec des résultats probants en termes de réduction de la température intérieure et d'amélioration du confort d'été.",
+  "email_createur": null
+}

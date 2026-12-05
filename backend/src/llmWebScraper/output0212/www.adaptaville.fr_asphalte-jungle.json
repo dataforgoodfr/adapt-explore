@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Asphalte Jungle : créer des jardins urbains avec peu d’entretien et du réemploi des matériaux",
+  "description_initiative": "Asphalte Jungle est un projet de jardin conçu et réalisé par l’agence de paysage Wagon Landscaping, lauréat de l’appel à projets urbains innovant FAIRE du Pavillon de l’Arsenal, et qui a été mis en œuvre dans la cour d’un immeuble du bailleur social Elogie-Siemp. Ce projet vise à désimperméabiliser et végétaliser des espaces minéraux, tout en réutilisant les matériaux présents sur place pour créer un jardin auto-entretenu.",
+  "lien_ressource": "https://www.adaptaville.fr/asphalte-jungle",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Wagon Landscaping",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75011"
+  },
+  "maturite": "Déployé",
+  "commentaire": "Asphalte Jungle propose de s’insérer dans les milieux particulièrement urbanisés afin de traiter les eaux de pluie dès le point de chute, luttant contre le risque de saturation du réseau et d’inondation. De plus, par végétalisation, le jardin peut rafraîchir des espaces spécifiques en période de fortes chaleur.",
+  "email_createur": null
+}

@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Désimperméabiliser la voirie : les enrobés et bétons drainants carrossables",
+  "description_initiative": "Les enrobés et bétons drainants sont des revêtements de sol qui permettent d’infiltrer les eaux pluviales au travers de la voirie grâce à leur perméabilité. Ils peuvent être résistants à la charge des véhicules légers et lourds, et sont donc adaptés notamment aux zones de voirie à vitesse et trafic modérés.",
+  "lien_ressource": "https://www.adaptaville.fr/desimpermeabiliser-la-voirie-enrobe-ou-beton-drainant",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Déployé",
+  "commentaire": "Cette initiative vise à réduire le risque d’inondation en évitant le ruissellement et la saturation des réseaux d’assainissement, tout en diminuant la pollution des cours d’eau.",
+  "email_createur": null
+}

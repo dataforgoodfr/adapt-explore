@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Vannes de régulation : limiter le débit dans les réseaux d’assainissement lors des fortes pluies",
+  "description_initiative": "Les vannes de régulation limitent les débits dans les réseaux d’assainissement, notamment lors de précipitations moyennes ou fortes. Installées directement dans les égouts, elles aident à prévenir les débordements du réseau et les rejets polluants vers l’environnement naturel.",
+  "lien_ressource": "https://www.adaptaville.fr/mieux-gerer-l-eau-en-ville-dans-les-reseaux-d-assainissement-graces-au",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Eau"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "F-reg",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Déployé",
+  "commentaire": "Les vannes de régulation sont une solution durable et adaptable, n’ayant pas besoin d’arrivée électrique et pouvant être installées sur mesure dans les réseaux existants.",
+  "email_createur": null
+}

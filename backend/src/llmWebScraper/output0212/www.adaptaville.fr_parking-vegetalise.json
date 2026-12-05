@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Transformer un parking en îlot de fraîcheur sur le principe de « Tierce Forêt »",
+  "description_initiative": "À Aubervilliers, l’association ALTERALIA a transformé un parking en îlot de fraîcheur en créant un espace public résilient et rafraîchissant. Cette initiative vise à réduire l’effet d’îlot de chaleur urbain en végétalisant l’espace, en utilisant des matériaux réfléchissants et perméables, et en installant un bassin de stockage d’eau pour alimenter les arbres.",
+  "lien_ressource": "https://www.adaptaville.fr/parking-vegetalise",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "ALTERALIA (association qui gère le foyer de jeunes travailleurs d’Aubervilliers) ; Fieldwork architecture (cabinet d’architecture et d’urbanisme)",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93300"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "L’initiative a permis une baisse de la température ressentie de -2,5 °C en moyenne sur 24 h, allant jusqu’à -6 °C autour de 13 h. Elle a également contribué à l’amélioration du confort thermique et à la sociabilisation des résidents.",
+  "email_createur": null
+}

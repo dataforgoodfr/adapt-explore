@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Le brise-soleil fixe : une protection contre le soleil et la chaleur",
+  "description_initiative": "Les brise-soleil fixes sont des dispositifs permettant de limiter l’apport d’énergie solaire des ouvertures. Ils sont pensés pour laisser passer un maximum d’énergie solaire en hiver et réduire l’apport solaire durant l’été tout en laissant passer la lumière. Ils sont des dispositifs fixes et durables dans le temps.",
+  "lien_ressource": "https://www.adaptaville.fr/le-brise-soleil-fixe-une-protection-contre-le-soleil-et-la-chaleur",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les brise-soleils fixes sont une solution durable et sans entretien pour améliorer le confort thermique dans les bâtiments.",
+  "email_createur": null
+}

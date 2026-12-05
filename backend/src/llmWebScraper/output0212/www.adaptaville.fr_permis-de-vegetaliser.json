@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Délivrer des permis de végétaliser aux habitant·es",
+  "description_initiative": "Les permis de végétaliser permettent aux habitant·es de jardiner dans l’espace public, notamment sur les trottoirs, les places ou les pieds d’arbres. Ils favorisent la biodiversité, la désimperméabilisation de l’espace public et la sensibilisation des citoyen·nes au changement climatique.",
+  "lien_ressource": "https://www.adaptaville.fr/permis-de-vegetaliser",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les permis de végétaliser sont délivrés à des citoyen·nes majeur·es et permettent de jardiner dans l’espace public. Ils favorisent la biodiversité et la désimperméabilisation de l’espace public, tout en sensibilisant les habitant·es au changement climatique.",
+  "email_createur": null
+}

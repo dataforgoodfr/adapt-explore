@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Détecter les émissions de pollens en amont grâce aux Pollinariums sentinelles®",
+  "description_initiative": "Les Pollinariums sentinelles® sont des jardins qui rassemblent sur un même site les principaux végétaux allergisants récoltés sur une région donnée. Grâce à une observation quotidienne de ces plantes par des jardiniers et jardinières professionnel·les, il est possible de détecter le plus tôt possible le début et la fin d’émission de pollens de celles-ci, et d’anticiper les alertes envoyées aux grand·es allergiques.",
+  "lien_ressource": "https://www.adaptaville.fr/allergies-printemps",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Autre"
+  ],
+  "domaine": [
+    "Santé et social"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Paris, Service Parisien de Santé Environnementale (SPSE) & Service des Techniques du Végétal et de l’Agriculture (STVA)",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les Pollinariums sentinelles® sont des outils de surveillance des pollens allergisants. Ils permettent de détecter les émissions de pollens allergisants au démarrage de la pollinisation et d’anticiper les alertes envoyées aux personnes allergiques.",
+  "email_createur": "apsf@pollinarium.com"
+}

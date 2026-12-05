@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Diagnostiquer la surchauffe urbaine sur son territoire",
+  "description_initiative": "Pour évaluer la vulnérabilité de son territoire à la chaleur, prioriser les actions, choisir des solutions adaptées ou suivre l’évolution dans le temps, recourir à un diagnostic de la surchauffe urbaine peut s’avérer très utile. Mais il faut pour cela bien identifier son besoin et se repérer parmi les nombreuses méthodes existantes.",
+  "lien_ressource": "https://www.adaptaville.fr/diagnostiquer-la-surchauffe-urbaine-sur-son-territoire",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "AdaptaVille",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Expérimentation",
+  "commentaire": "L'initiative vise à aider les collectivités à diagnostiquer la surchauffe urbaine et à prioriser des actions d'adaptation.",
+  "email_createur": null
+}

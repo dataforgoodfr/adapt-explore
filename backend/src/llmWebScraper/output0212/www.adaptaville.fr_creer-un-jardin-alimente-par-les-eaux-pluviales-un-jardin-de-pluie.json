@@ -1,0 +1,29 @@
+{
+  "titre_initiative": "Créer un jardin alimenté par les eaux pluviales - un jardin de pluie",
+  "description_initiative": "Un jardin de pluie est un micro-jardin décaissé, de préférence en pleine terre, approvisionné en eau grâce au ruissellement des eaux pluviales. Il permet de désengorger les réseaux d’assainissement en abattant les eaux pluviales ruisselant sur la voirie, tout en améliorant la qualité de l’eau grâce au principe de bio-rétention.",
+  "lien_ressource": "https://www.adaptaville.fr/creer-un-jardin-alimente-par-les-eaux-pluviales-un-jardin-de-pluie",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat (APC) et Adaptaville",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé",
+  "commentaire": "Ce jardin de pluie est une solution naturelle et esthétique pour gérer les eaux pluviales et atténuer les effets des canicules et des fortes précipitations.",
+  "email_createur": null
+}

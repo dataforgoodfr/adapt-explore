@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Végétaliser l'espace public avec les habitant·es : l'exemple de la requalification de la place de la Nation",
+  "description_initiative": "La Ville de Paris a fait appel au collectif Coloco&Co pour préfigurer la nouvelle place avec les riverain·es et usager·ères. Pendant plusieurs mois, l’opération « JardiNation » a permis de coordonner de nombreuses actions. La superficie des espaces verts a été augmentée de 6 000 m², des matériaux clairs ont été choisis, et des espaces de brumisation ont été installés pour rafraîchir les habitant·es.",
+  "lien_ressource": "https://www.adaptaville.fr/vegetalisation-de-la-place-de-la-nation",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Association/Fédération"
+  ],
+  "nom_porteur": "Ville de Paris, Coloco&Co",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a permis de sensibiliser les usager·ères sur la désimperméabilisation et la qualité des espèces à planter en milieu urbain. Elle a également favorisé une acculturation des services de la ville sur des méthodes participatives et de préfigurations.",
+  "email_createur": null
+}

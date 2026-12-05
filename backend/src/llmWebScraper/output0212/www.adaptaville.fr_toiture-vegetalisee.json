@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Végétaliser les toitures des immeubles d’habitation lors des opérations de rénovation",
+  "description_initiative": "La végétalisation des toitures peut être intégrée aux travaux de rénovation énergétique pour améliorer l’étanchéité des toits, lutter contre le froid en hiver et la chaleur en été, et contribuer à la rétention des eaux pluviales. Elle participe également à la biodiversité urbaine et au confort thermique des habitant·e·s.",
+  "lien_ressource": "https://www.adaptaville.fr/toiture-vegetalisee",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Copropriétaires du 17 rue Vauvenargues dans le 18ème arrondissement de Paris, TANDEM URBAIN, ETANDEX",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75018"
+  },
+  "maturite": "Déployé",
+  "commentaire": "La végétalisation des toitures est une initiative d'adaptation au changement climatique qui répond aux aléas de canicule et d'inondation pluviale. Elle est déployée dans le cadre de projets de rénovation énergétique et bénéficie de subventions locales.",
+  "email_createur": "contact@tandemurbain.fr"
+}

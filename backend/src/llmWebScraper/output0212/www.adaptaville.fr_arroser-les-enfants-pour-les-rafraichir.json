@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Arroser les enfants pour les rafraîchir pendant les canicules",
+  "description_initiative": "La ville de Grenoble a misé sur des solutions low-tech et peu coûteuses pour rafraîchir les enfants pendant les vagues de chaleur. Des tuyaux percés et des arroseurs oscillants sont utilisés pour arroser les enfants de manière ludique et efficace, en cas de forte chaleur.",
+  "lien_ressource": "https://www.adaptaville.fr/arroser-les-enfants-pour-les-rafraichir",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Ville de Grenoble",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "38 - Isère",
+    "code_postal": "38000"
+  },
+  "maturite": "Déployé",
+  "commentaire": "Une solution simple d’utilisation permettant de rafraîchir les enfants de manière ludique et efficace, en cas de forte chaleur.",
+  "email_createur": "anne-cecile.fouvet@grenoble.fr"
+}

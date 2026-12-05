@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Revalorisation des terres excavées en substrat pour la végétalisation : le projet « Faiseurs de Terres »",
+  "description_initiative": "Le projet « Faiseurs de Terres » est expérimenté sur le site de Lil’Ô, en Seine-Saint-Denis. Ce projet d’insertion par l’emploi permet une production de substrats fertiles à partir d’une formulation de mélanges issus du réemploi de matériaux (terre et bétons concassés issus de chantiers, compost issu de biodéchets…). Cette production sert ensuite de support de plantation pour certains aménagements paysagers, la plantation d’arbres ou des toitures végétalisées.",
+  "lien_ressource": "https://www.adaptaville.fr/terre-vegetale",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Association/Fédération"
+  ],
+  "nom_porteur": "Faiseurs de Terres",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": null
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet permet de réduire l’importation de terre végétale, de répondre aux enjeux de débitumisation et d’expansion des zones de pleine terre, tout en créant des emplois locaux.",
+  "email_createur": null
+}

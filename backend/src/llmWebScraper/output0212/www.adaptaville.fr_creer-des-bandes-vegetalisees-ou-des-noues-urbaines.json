@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Créer des bandes végétalisées ou des noues urbaines",
+  "description_initiative": "Les bandes de végétation plantées peuvent récupérer les eaux de ruissellement des voiries et des trottoirs, surtout si elles sont décaissées, tout en rafraîchissant la ville. Les noues urbaines permettent de désengorger les réseaux d’assainissement en « abattant » les eaux pluviales ruisselant sur la voirie, c’est-à-dire qu’elles les conservent sur la parcelle en les infiltrant ou en les retenant. Elles contribuent également au rafraîchissement de l’espace urbain par l’évapotranspiration des plantes.",
+  "lien_ressource": "https://www.adaptaville.fr/creer-des-bandes-vegetalisees-ou-des-noues-urbaines",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "92 - Hauts-de-Seine",
+    "code_postal": "92100"
+  },
+  "maturite": "Déployé",
+  "commentaire": "Cette initiative vise à répondre aux aléas climatiques liés aux fortes pluies et aux canicules en aménageant des espaces végétalisés qui permettent de gérer les eaux pluviales et de rafraîchir l’espace urbain.",
+  "email_createur": null
+}

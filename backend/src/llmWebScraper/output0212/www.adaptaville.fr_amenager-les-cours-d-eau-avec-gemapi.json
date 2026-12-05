@@ -1,0 +1,29 @@
+{
+  "titre_initiative": "Réouverture et aménagement des cours d’eau par la Métropole du Grand Paris",
+  "description_initiative": "La Métropole du Grand Paris a pris la compétence GEMAPI (Gestion des Milieux Aquatiques et Prévention des Inondations) en 2018, permettant d'aménager les cours d'eau sur son territoire. L'initiative vise à réouvrir et renaturer les cours d'eau urbains pour créer des espaces de promenade, réduire les risques d'inondation et renforcer la biodiversité. Des projets pilotes ont été menés, notamment sur la Bièvre dans le Val-de-Marne, avec une collaboration entre la Métropole, le Conseil Départemental du Val-de-Marne et d'autres acteurs locaux.",
+  "lien_ressource": "https://www.adaptaville.fr/amenager-les-cours-d-eau-avec-gemapi",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Inondation fluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Eau",
+    "Forêt et biodiversité"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Métropole du Grand Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "94 - Val-de-Marne",
+    "code_postal": "94250"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L'initiative inclut des projets de réouverture de cours d'eau, comme la Bièvre, avec des aménagements complexes et une collaboration étroite entre différents acteurs locaux et nationaux.",
+  "email_createur": null
+}

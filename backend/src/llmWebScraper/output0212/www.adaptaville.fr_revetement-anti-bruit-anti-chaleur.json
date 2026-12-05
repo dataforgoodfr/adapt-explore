@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Limiter le bruit et la chaleur avec des nouveaux revêtements routiers en test à Paris",
+  "description_initiative": "Le projet LIFE Cool & Low Noise Asphalt est une expérimentation qui permet de tester trois formules d’enrobés et d’asphaltes phoniques et thermiques permettant d’améliorer le confort des usagers. Ces enrobés innovants et résistants sont aussi pensés pour ne pas coûter plus cher à la collectivité, puisqu’ils ont un surcoût de production inférieur à 10 %.",
+  "lien_ressource": "https://www.adaptaville.fr/revetement-anti-bruit-anti-chaleur",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Mobilité et infrastructures"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet a commencé en juillet 2017 et se déroulera jusqu’en juin 2023. Les évaluations vont quant à elles se poursuivre jusqu’en 2027. La pose des revêtements expérimentaux a été réalisée en septembre et octobre 2018 sur trois sites pilotes parisiens.",
+  "email_createur": null
+}

@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Apaiser et végétaliser les rues : l'exemple de Vincennes",
+  "description_initiative": "La ville de Vincennes a végétalisé quatre rues du centre-ville pour rendre la ville plus résiliente face au réchauffement climatique et améliorer la qualité de vie des habitants. Cette initiative vise à lutter contre les inondations, la surchauffe urbaine et à favoriser la biodiversité en ville.",
+  "lien_ressource": "https://www.adaptaville.fr/apaiser-et-vegetaliser-les-rues",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Vincennes",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "94 - Seine-et-Marne",
+    "code_postal": "94300"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L'initiative a été testée et validée par les habitants de Vincennes, qui ont participé à la conception et à la validation des aménagements.",
+  "email_createur": null
+}

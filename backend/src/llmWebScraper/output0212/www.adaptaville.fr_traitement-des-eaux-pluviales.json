@@ -1,0 +1,28 @@
+{
+  "titre_initiative": "Optimiser le traitement des eaux pluviales : le projet LIFE Adsorb",
+  "description_initiative": "Le projet LIFE Adsorb, qui réunit de nombreux experts, a permis de créer un bassin planté de roseaux en plein cœur du Bois de Boulogne pour expérimenter un nouveau système de traitement des eaux pluviales de voiries chargées de micropolluants.",
+  "lien_ressource": "https://www.adaptaville.fr/traitement-des-eaux-pluviales",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Eau",
+    "Espace public et urbanisme"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Acteur de la recherche"
+  ],
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet LIFE Adsorb permet de traiter les eaux pluviales de voirie, de créer des milieux humides, qui sont des réservoirs de biodiversité et contribuent à la réduction de l’effet d’îlot de chaleur urbain.",
+  "email_createur": null
+}

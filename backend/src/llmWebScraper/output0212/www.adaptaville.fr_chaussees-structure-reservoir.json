@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Chaussée à structure réservoir pour stocker les eaux de pluie",
+  "description_initiative": "Les chaussées à structure réservoir permettent de recueillir, stocker et restituer à faible débit les eaux de pluie de la voirie, participant à réduire le ruissellement et la saturation du réseau d'assainissement. Elles peuvent être couplées à un revêtement perméable ou étanche.",
+  "lien_ressource": "https://www.adaptaville.fr/chaussees-structure-reservoir",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Agence Parisienne du Climat (APC)",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93100"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative est déployée dans plusieurs villes comme Saint-Denis et Montgeron, avec des retours d'expérience et des projets en cours.",
+  "email_createur": null
+}

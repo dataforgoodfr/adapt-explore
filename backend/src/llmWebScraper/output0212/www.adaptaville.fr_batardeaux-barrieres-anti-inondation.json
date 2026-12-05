@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Installation de batardeaux et barrières anti-inondations",
+  "description_initiative": "Les entreprises ou collectivités ont recours à des solutions comme les batardeaux et barrières anti-inondations pour se protéger des inondations. Ces équipements permettent de protéger des réseaux, des zones ou des bâtiments stratégiques. Ils sont modulaires, faciles d'installation et peuvent être démontables. Des exemples de mise en œuvre incluent la protection des réseaux de métro par la RATP et la protection des parkings souterrains de la dalle Beaugrenelle par PariSeine.",
+  "lien_ressource": "https://www.adaptaville.fr/batardeaux-barrieres-anti-inondation",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Inondation pluviale",
+    "Inondation fluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "ESTHI, Pariseine, RATP, SEMPariSeine",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Les batardeaux et barrières anti-inondations sont des solutions modulables et adaptatives pour protéger des lieux stratégiques face aux inondations. Ils sont utilisés dans des contextes variés tels que les réseaux de métro, les parkings souterrains, et les bâtiments sensibles.",
+  "email_createur": null
+}

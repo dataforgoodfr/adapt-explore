@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Réduire la consommation d'eau grâce à la détection des fuites d'eau",
+  "description_initiative": "L'installation de capteurs connectés permet de repérer les surconsommations et d'agir rapidement pour colmater les fuites, préservant ainsi la ressource en eau. Cette initiative vise à réduire les pertes d'eau dans les réseaux d'eau potable, notamment en France, où les fuites représentent environ 20% des pertes.",
+  "lien_ressource": "https://www.adaptaville.fr/reduire-la-consommation-d-eau-grace-a-la-detection-des-fuites-d-eau",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Sécheresse"
+  ],
+  "domaine": [
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Eau de Paris et Robeau",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75000"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative a été mise en œuvre par Eau de Paris sur le réseau d'eau de Paris, avec un objectif de réduire les pertes d'eau et d'améliorer le taux de rendement du réseau.",
+  "email_createur": "contact@robeau.tech"
+}

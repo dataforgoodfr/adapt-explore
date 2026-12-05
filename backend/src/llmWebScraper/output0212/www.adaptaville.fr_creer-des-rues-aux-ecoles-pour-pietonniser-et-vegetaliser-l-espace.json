@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Créer des rues aux écoles pour piétonniser et végétaliser l'espace public",
+  "description_initiative": "La Ville de Paris a lancé le projet « Rues aux écoles » à l’été 2020 avec pour objectif de piétonniser et végétaliser 300 rues dans le cadre de l’adaptation au changement climatique. Ces rues deviennent des espaces apaisés et des îlots de fraîcheur au coeur du milieu urbain, contribuant à réduire la pollution de l’air à proximité des écoles.",
+  "lien_ressource": "https://www.adaptaville.fr/creer-des-rues-aux-ecoles-pour-pietonniser-et-vegetaliser-l-espace",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Le projet vise à améliorer la qualité de l’air aux abords des écoles, à rendre la rue plus sûre pour les enfants et à transformer la rue en espace de rencontre apaisé.",
+  "email_createur": null
+}

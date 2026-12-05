@@ -1,0 +1,30 @@
+{
+  "titre_initiative": "Végétaliser les toitures et récupérer les eaux pluviales",
+  "description_initiative": "La mise en place de systèmes végétalisés autonomes permet de collecter, stocker, irriguer et réguler les eaux pluviales afin de favoriser le confort thermique et la surcharge du réseau d’assainissement.",
+  "lien_ressource": "https://www.adaptaville.fr/vegetaliser-les-toitures-et-recuperer-les-eaux-pluviales",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Sécheresse",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Bâtiment",
+    "Eau"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "ADAPTAVILLE",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "L'initiative vise à combiner la végétalisation des toits et la récupération des eaux pluviales pour lutter contre les effets des canicules, des sécheresses et des inondations pluviales.",
+  "email_createur": null
+}

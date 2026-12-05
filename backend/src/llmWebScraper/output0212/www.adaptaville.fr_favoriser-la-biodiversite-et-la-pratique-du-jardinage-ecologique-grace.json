@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Favoriser la biodiversité et la pratique du jardinage écologique grâce à une application : Hortilio",
+  "description_initiative": "Hortilio est une application numérique gratuite qui permet aux citoyens de créer un jardin écologique et riche en biodiversité. Elle offre également un outil de diagnostic et d'animation pour les collectivités. L'application intègre une encyclopédie de la faune et de la flore, des fiches pratiques, un quiz de biodiversité, et permet de partager des informations entre les citoyens et les collectivités.",
+  "lien_ressource": "https://www.adaptaville.fr/favoriser-la-biodiversite-et-la-pratique-du-jardinage-ecologique-grace",
+  "type_initiative": [
+    "adaptation",
+    "sensibilisation"
+  ],
+  "aleas": [
+    "Transverse"
+  ],
+  "domaine": [
+    "Forêt et biodiversité"
+  ],
+  "type_porteur": [
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "Jaya SAS et CDC Biodiversité",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "91 - Essonne",
+    "code_postal": "91000"
+  },
+  "maturite": "Expérimentation",
+  "commentaire": "Hortilio est actuellement expérimenté en Essonne et permet aux citoyens de s'engager dans la protection de la biodiversité via le jardinage écologique.",
+  "email_createur": null
+}

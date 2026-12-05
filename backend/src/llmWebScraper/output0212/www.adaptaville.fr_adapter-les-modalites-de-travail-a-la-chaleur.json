@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Adapter les modalités de travail à la chaleur et aux canicules",
+  "description_initiative": "La Ville de Besançon a mis en place des mesures pour protéger les agents de l’exposition à la chaleur, notamment en adaptant les tenues de travail, les horaires de travail et le parc de matériel. Des mesures comme le télétravail, l’installation de ventilateurs et la modification des tenues de protection individuelle ont été adoptées pour améliorer les conditions de travail et préserver la santé des agents.",
+  "lien_ressource": "https://www.adaptaville.fr/adapter-les-modalites-de-travail-a-la-chaleur",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Mobilité et infrastructures",
+    "Santé et social"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Ville de Besançon",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "25 - Doubs",
+    "code_postal": "25000"
+  },
+  "maturite": "Déployé",
+  "commentaire": "L’initiative a permis une amélioration des conditions de travail, un maintien de l’activité et une meilleure attractivité des métiers.",
+  "email_createur": null
+}

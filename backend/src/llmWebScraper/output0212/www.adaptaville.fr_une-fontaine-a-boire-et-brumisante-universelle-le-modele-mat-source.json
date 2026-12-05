@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Une fontaine à boire et brumisante universelle : le modèle Mât Source®",
+  "description_initiative": "La Fontaine universelle Mât Source® est un objet urbain vertical développé par Water Connect, conçu pour fournir un accès à l’eau potable et à la fraîcheur. Elle intègre des modules d’ombrage, de brumisation et un pavé drainant pour créer un îlot de fraîcheur. Elle répond aux enjeux de l’adaptation au changement climatique, notamment aux canicules et sécheresses.",
+  "lien_ressource": "https://www.adaptaville.fr/une-fontaine-a-boire-et-brumisante-universelle-le-modele-mat-source",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Sécheresse"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Water Connect",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "La fontaine Mât Source® a été déployée à Paris et fait référence pour l’installation de nouvelles fontaines. Elle a été sélectionnée par un jury comprenant des représentants des services de la Ville, de l’association des paralysés de France, de la SOLIDEO, de Paris 2024 et de Plaine commune.",
+  "email_createur": null
+}

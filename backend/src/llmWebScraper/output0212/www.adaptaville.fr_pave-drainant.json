@@ -1,0 +1,23 @@
+{
+  "titre_initiative": "Désimperméabiliser la voirie : l'exemple des pavés drainants et évapotranspirants issus de déchets coquillers",
+  "description_initiative": "Ces pavés en béton coquiller, issus du recyclage de déchets de conchyliculture, ont un effet à la fois drainant et rafraîchissant. Un système alimenté par des eaux pluviales peut améliorer leur effet sur le confort thermique en période de canicule.",
+  "lien_ressource": "https://www.adaptaville.fr/pave-drainant",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "BUILDERS Ecole d'ingénieurs, ALKERN, Agence Parisienne du Climat, ADEME, Région Île-de-France, Région Normandie",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": null,
+  "commentaire": null,
+  "email_createur": null
+}

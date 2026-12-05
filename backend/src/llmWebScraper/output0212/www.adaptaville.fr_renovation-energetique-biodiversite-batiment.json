@@ -1,0 +1,22 @@
+{
+  "titre_initiative": "Rénovation énergétique des bâtiments publics locaux pour la biodiversité",
+  "description_initiative": "L'initiative vise à financer les diagnostics écologiques et les études pré-opérationnelles pour des travaux d'aménagements favorables à la biodiversité. Elle inclut des subventions de plusieurs institutions publiques et des programmes de la Fondation du patrimoine pour la rénovation permettant le maintien de la biodiversité au sein du bâti.",
+  "lien_ressource": "https://www.adaptaville.fr/renovation-energetique-biodiversite-batiment",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": null,
+  "type_porteur": null,
+  "nom_porteur": "Région Île-de-France",
+  "localisation": {
+    "pays": "France",
+    "code_departement": null,
+    "code_postal": null
+  },
+  "maturite": null,
+  "commentaire": null,
+  "email_createur": null
+}

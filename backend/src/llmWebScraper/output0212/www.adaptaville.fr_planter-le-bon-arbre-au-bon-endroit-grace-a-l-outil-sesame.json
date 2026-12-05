@@ -1,0 +1,29 @@
+{
+  "titre_initiative": "Planter le bon arbre au bon endroit grâce à l’outil SESAME",
+  "description_initiative": "SESAME (Services Ecosystémiques rendus par les Arbres, Modulés selon Essences) est un outil qui permet, lors d’un projet d’aménagement ou de végétalisation, de suggérer différentes essences d’arbres en fonction des services écosystémiques attendus et des contraintes que l’on souhaite éviter. Cet outil développé par le Cerema est en cours de déclinaison sur une dizaine de territoires, notamment en région parisienne.",
+  "lien_ressource": "https://www.adaptaville.fr/planter-le-bon-arbre-au-bon-endroit-grace-a-l-outil-sesame",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur",
+    "Inondation pluviale"
+  ],
+  "domaine": [
+    "Espace public et urbanisme",
+    "Forêt et biodiversité"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Acteur de la recherche"
+  ],
+  "nom_porteur": "Cerema, Conseil Départemental de la Seine-Saint-Denis, Ville de Paris",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Expérimentation",
+  "commentaire": "L’outil SESAME permet de planter le bon arbre au bon endroit en fonction des services écosystémiques attendus et des contraintes liées au territoire. Il est utilisé dans plusieurs collectivités territoriales en Île-de-France.",
+  "email_createur": "joel.amosse@cerema.fr"
+}

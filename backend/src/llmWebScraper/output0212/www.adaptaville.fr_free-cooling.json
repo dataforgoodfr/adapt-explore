@@ -1,0 +1,27 @@
+{
+  "titre_initiative": "Utiliser la surventilation pour rafraîchir un bâtiment",
+  "description_initiative": "La surventilation d’un bâtiment consiste à maximiser l’entrée d’air frais lorsque les températures extérieures sont plus basses que celles intérieures, généralement la nuit, et repose sur un débit de ventilation élevé, supérieur à celui de la ventilation hygiénique. Elle permet d’évacuer la chaleur d’un bâtiment et ainsi de rafraîchir l’air intérieur et de réduire les besoins en climatisation.",
+  "lien_ressource": "https://www.adaptaville.fr/free-cooling",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale",
+    "Entreprise porteuse"
+  ],
+  "nom_porteur": "AdaptaVille",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "93 - Seine-Saint-Denis",
+    "code_postal": "93100"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "La surventilation est une solution passive, naturelle et adaptée à de nombreux bâtiments. Elle permet de réduire le recours à la climatisation, fortement consommatrice d’énergie et qui contribue à réchauffer l’air extérieur.",
+  "email_createur": null
+}

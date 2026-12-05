@@ -1,0 +1,26 @@
+{
+  "titre_initiative": "Isolation de toiture par la méthode du Sarking : amélioration du confort d’été sous les combles",
+  "description_initiative": "L'isolation de toiture par la méthode du sarking est une solution d'adaptation visant à améliorer le confort thermique d'été des logements situés sous les combles, notamment dans les immeubles haussmanniens. Elle permet de réduire la consommation énergétique et de protéger les habitants des épisodes de canicules en limitant la surchauffe des logements.",
+  "lien_ressource": "https://www.adaptaville.fr/isolation-de-toiture-par-la-methode-du-sarking-amelioration-du-confort-d-ete-sous-les-combles",
+  "type_initiative": [
+    "adaptation"
+  ],
+  "aleas": [
+    "Canicule et chaleur"
+  ],
+  "domaine": [
+    "Bâtiment"
+  ],
+  "type_porteur": [
+    "Collectivité territoriale"
+  ],
+  "nom_porteur": "Agence Parisienne du Climat (APC-Paris) et Adaptaville",
+  "localisation": {
+    "pays": "France",
+    "code_departement": "75 - Paris",
+    "code_postal": "75001"
+  },
+  "maturite": "Déployé et évalué avec résultats",
+  "commentaire": "Cette initiative est particulièrement adaptée aux toitures en pente et aux combles aménagés, en permettant une isolation efficace sans perte d'espace. Elle est également compatible avec les enjeux de conservation du patrimoine architectural.",
+  "email_createur": null
+}
