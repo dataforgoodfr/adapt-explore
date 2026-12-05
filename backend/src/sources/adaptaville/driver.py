@@ -1,10 +1,11 @@
 import logging
-from logging.handlers import RotatingFileHandler
-import os
 import re
 import time
 from urllib.parse import urljoin, urlparse
 import httpx
+
+from common.logger import configureRootLogger
+from common.raw_store import createS3Client, saveRawData
 
 # =====================================================================
 # CONFIGURATION
@@ -12,57 +13,10 @@ import httpx
 URL_CARTE = "https://www.adaptaville.fr/carte"
 USER_AGENT = "robotPierre"
 REGEX = r'marker\.bindPopup\(\s*["\']<a[^>]+href=\\?["\']([^"\'\\]+)'
-DOSSIER_SORTIE = "outputS3"
-DOSSIER_LOGS = "logs"
-FICHIER_LOG = "adaptaville_scraper.log"
+PREFIXE_S3 = "adaptaville"  # Sous-dossier virtuel dans le bucket S3 'raw'
 DELAI_ENTRE_REQUETES = 0.5  # Pause en secondes pour ménager le serveur cible
 
-
-# =====================================================================
-# CONFIGURATION DES LOGS SERVEUR
-# =====================================================================
-def initialiser_logger() -> logging.Logger:
-    """Configure un logger écrivant dans la console et dans un fichier rotatif."""
-    os.makedirs(DOSSIER_LOGS, exist_ok=True)
-    chemin_log = os.path.join(DOSSIER_LOGS, FICHIER_LOG)
-
-    logger = logging.getLogger("adaptaville")
-    logger.setLevel(logging.INFO)
-
-    if logger.hasHandlers():
-        return logger
-
-    formatteur = logging.Formatter(
-        fmt="%(asctime)s | %(levelname)-8s | %(funcName)s | %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
-    )
-
-    # Fichier rotatif : 5 Mo max par fichier, conserve les 5 derniers
-    handler_fichier = RotatingFileHandler(
-        chemin_log,
-        maxBytes=5 * 1024 * 1024,
-        backupCount=5,
-        encoding="utf-8",
-    )
-    handler_fichier.setFormatter(formatteur)
-    handler_fichier.setLevel(logging.INFO)
-
-    # Sortie standard (console / journald / cron)
-    handler_console = logging.StreamHandler()
-    handler_console.setFormatter(formatteur)
-    handler_console.setLevel(logging.INFO)
-
-    logger.addHandler(handler_fichier)
-    logger.addHandler(handler_console)
-
-    # Masque le bruit des requêtes internes de httpx
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-    logging.getLogger("httpcore").setLevel(logging.WARNING)
-
-    return logger
-
-
-logger = initialiser_logger()
+logger = logging.getLogger(__name__)
 
 
 # =====================================================================
@@ -124,51 +78,38 @@ def loadHtml(client: httpx.Client, url: str) -> str | None:
 
 
 # =====================================================================
-# Sauvegarder la page html (nom nettoyé) dans un dossier
-# =====================================================================
-def saveHtml(html_brut: str, url: str, dossier_sortie: str) -> str | None:
-    """Enregistre la page HTML complète sur disque."""
-    try:
-        os.makedirs(dossier_sortie, exist_ok=True)
-        chemin_complet = os.path.join(dossier_sortie, cleanName(url))
-
-        with open(chemin_complet, "w", encoding="utf-8") as fichier:
-            fichier.write(html_brut)
-
-        return chemin_complet
-    except OSError as e:
-        logger.critical(
-            f"Impossible d'écrire le fichier pour {url} dans {dossier_sortie} : {e}"
-        )
-        return None
-
-
-# =====================================================================
-# Sauvegarder une liste d'urls dans un dossier
+# Sauvegarder une liste d'urls dans S3
 # =====================================================================
 def archiverListeUrls(
-    client: httpx.Client,
+    client_http: httpx.Client,
+    client_s3,
     urls: list[str],
-    dossier_sortie: str,
-    delai_secondes: float = 1.5,
+    prefixe_s3: str,
+    delai_secondes: float = 0.5,
 ):
-    """Télécharge et archive une liste complète de pages HTML."""
+    """Télécharge et archive une liste complète de pages HTML dans S3."""
     total = len(urls)
     succes = 0
     echecs = 0
 
     logger.info(
-        f"Démarrage de l'archivage de {total} pages vers '{dossier_sortie}'."
+        f"Démarrage de l'archivage S3 de {total} pages vers le préfixe '{prefixe_s3}'."
     )
 
     for index, url in enumerate(urls, start=1):
-        html = loadHtml(client, url)
+        html = loadHtml(client_http, url)
 
         if html:
-            chemin = saveHtml(html, url, dossier_sortie)
-            if chemin:
+            cle_objet = f"{prefixe_s3.strip('/')}/{cleanName(url)}"
+            uri_s3 = saveRawData(
+                donnee=html,
+                cle_objet=cle_objet,
+                client_s3=client_s3,
+            )
+
+            if uri_s3:
                 succes += 1
-                logger.info(f"[{index}/{total}] OK -> {chemin}")
+                logger.info(f"[{index}/{total}] OK -> {uri_s3}")
             else:
                 echecs += 1
         else:
@@ -187,21 +128,25 @@ def archiverListeUrls(
 # EXÉCUTION PRINCIPALE
 # =====================================================================
 if __name__ == "__main__":
+    configureRootLogger()
     headers = {"User-Agent": USER_AGENT}
 
     try:
+        client_s3 = createS3Client()
+
         with httpx.Client(
             headers=headers, timeout=15.0, follow_redirects=True
-        ) as client:
+        ) as client_http:
             listeUrls = urlExtractorHttpx(
-                client=client, url=URL_CARTE, motif_regex=REGEX
+                client=client_http, url=URL_CARTE, motif_regex=REGEX
             )
 
             if listeUrls:
                 archiverListeUrls(
-                    client=client,
+                    client_http=client_http,
+                    client_s3=client_s3,
                     urls=listeUrls,
-                    dossier_sortie=DOSSIER_SORTIE,
+                    prefixe_s3=PREFIXE_S3,
                     delai_secondes=DELAI_ENTRE_REQUETES,
                 )
             else:

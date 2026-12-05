@@ -22,26 +22,8 @@ def createS3Client():
     )
 
 
-def verifyBucket(client_s3, nom_bucket: str) -> bool:
-    """Vérifie que le bucket existe sur le serveur S3, sinon le crée."""
-    try:
-        client_s3.head_bucket(Bucket=nom_bucket)
-        return True
-    except ClientError as erreur:
-        code_erreur = erreur.response.get("Error", {}).get("Code")
-        if code_erreur in ("404", "NoSuchBucket"):
-            logger.info(
-                f"Bucket '{nom_bucket}' introuvable. Création en cours..."
-            )
-            client_s3.create_bucket(Bucket=nom_bucket)
-            return True
-        logger.error(
-            f"Erreur d'accès au bucket '{nom_bucket}' : {erreur}"
-        )
-        return False
 
-
-def _preparer_contenu(
+def convertRawData(
     donnee: str | bytes | dict | list | Any,
     content_type: str | None = None,
 ) -> tuple[bytes, str]:
@@ -71,7 +53,7 @@ def _preparer_contenu(
     return str(donnee).encode("utf-8"), content_type or "text/plain; charset=utf-8"
 
 
-def enregistrer_raw_data(
+def saveRawData(
     donnee: str | bytes | dict | list | Any,
     cle_objet: str,
     content_type: str | None = None,
@@ -100,7 +82,7 @@ def enregistrer_raw_data(
     cle_propre = cle_objet.lstrip("/")
 
     try:
-        corps_bytes, mime_final = _preparer_contenu(donnee, content_type)
+        corps_bytes, mime_final = convertRawData(donnee, content_type)
 
         client.put_object(
             Bucket=bucket_cible,
