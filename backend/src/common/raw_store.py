@@ -6,24 +6,21 @@ import boto3
 from botocore.client import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
-from common import settings
+from common import setting
 
-logger = logging.getLogger("adaptaville")
-
-
-def createS3Client():
+def create_s3_client():
     """Initialise la connexion au stockage S3 (RustFS en local ou Cellar en prod)."""
     return boto3.client(
         "s3",
-        endpoint_url=settings.S3_ENDPOINT_URL,
-        aws_access_key_id=settings.S3_ACCESS_KEY,
-        aws_secret_access_key=settings.S3_SECRET_KEY,
+        endpoint_url=setting.S3_ENDPOINT_URL,
+        aws_access_key_id=setting.S3_ACCESS_KEY,
+        aws_secret_access_key=setting.S3_SECRET_KEY,
         config=Config(signature_version="s3v4"),
     )
 
 
 
-def convertRawData(
+def convert_raw_data(
     donnee: str | bytes | dict | list | Any,
     content_type: str | None = None,
 ) -> tuple[bytes, str]:
@@ -53,7 +50,7 @@ def convertRawData(
     return str(donnee).encode("utf-8"), content_type or "text/plain; charset=utf-8"
 
 
-def saveRawData(
+def save_raw_data(
     donnee: str | bytes | dict | list | Any,
     cle_objet: str,
     content_type: str | None = None,
@@ -67,7 +64,7 @@ def saveRawData(
         cle_objet: Chemin cible dans le bucket (ex: 'adaptaville/fiche_288.html').
         content_type: Type MIME optionnel (ex: 'text/csv', 'application/pdf').
                       Déduit automatiquement s'il n'est pas fourni.
-        bucket: Nom du bucket cible (par défaut settings.S3_BUCKET).
+        bucket: Nom du bucket cible (par défaut setting.S3_BUCKET).
         client_s3: Client boto3 existant (créé automatiquement si None).
 
     Returns:
@@ -77,12 +74,12 @@ def saveRawData(
         logger.warning(f"Donnée vide (None) ignorée pour la clé '{cle_objet}'.")
         return None
 
-    bucket_cible = bucket or settings.S3_BUCKET
-    client = client_s3 or createS3Client()
+    bucket_cible = bucket or setting.S3_BUCKET
+    client = client_s3 or create_s3_client()
     cle_propre = cle_objet.lstrip("/")
 
     try:
-        corps_bytes, mime_final = convertRawData(donnee, content_type)
+        corps_bytes, mime_final = convert_raw_data(donnee, content_type)
 
         client.put_object(
             Bucket=bucket_cible,
