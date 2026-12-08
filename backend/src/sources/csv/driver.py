@@ -9,28 +9,27 @@ class CsvDriver(BaseDriver):
 
     def validate_config(self, config: dict) -> None:
         """Vérifie que la configuration contient les champs nécessaires."""
-        required_keys = ["url"]
-        for key in required_keys:
-            if key not in config:
-                raise ValueError(f"Il manque la clé: {key}")
+        configurations_requises = ["url", "source"]
+        for configuration in configurations_requises:
+            if configuration not in config:
+                raise ValueError(f"Il manque la configuration: {configuration}")
 
     def fetch(self, config: dict, since: str | None = None) -> Iterator[RawBatch]:
-        """Récupère le contenu brut du fichier CSV via une requête HTTP."""
+        """Récupère le contenu décodé du fichier CSV via une requête HTTP."""
         url = config["url"]
         
         # Utilisation d'un timeout pour éviter de rester bloqué sur un serveur lent
-        resp = requests.get(url, timeout=30, stream=True)
+        resp = requests.get(url, timeout=30)
         
         # Bloque si la réponse est une erreur (4xx ou 5xx)
         resp.raise_for_status()
         
-        # On renvoie le contenu brut (bytes) tel quel dans le RawBatch
+        # On renvoie le contenu décodé (bytes) dans le RawBatch
         yield RawBatch(
-            records=resp.raw,
+            records=resp.content,
             meta={
                 "url": url,
-                "source": "CSV",
-                "timestamp": datetime.now().isoformat()
+                "source": config["source"],
             }
         )
 
