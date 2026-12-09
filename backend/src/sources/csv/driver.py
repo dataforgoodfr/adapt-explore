@@ -1,5 +1,4 @@
 import requests
-from datetime import datetime
 from typing import Iterator
 from common.base import BaseDriver
 from common.contracts import RawBatch

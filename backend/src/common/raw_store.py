@@ -31,6 +31,9 @@ def upload_manifest(source_name: str, started_at: str, run_id: str, uploaded_key
     """
     Ecris le manifest dans S3.
     """
+    if not uploaded_keys:
+        print("No keys were uploaded, skipping manifest generation.")
+        return
     key = f"raw/{source_name}/{started_at}/{run_id}/_manifest.json"
     manifest_data = json.dumps({"uploaded_keys": uploaded_keys}, indent=2)
     S3_CLIENT.put_object(
