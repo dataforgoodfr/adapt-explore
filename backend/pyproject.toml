@@ -20,6 +20,14 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "requests>=2.32.3",
 ]
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+package = true
 
 [tool.ty.environment]
 root = ["./src"]
