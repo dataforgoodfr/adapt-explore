@@ -1,8 +1,6 @@
 import re
 
 import logging
-import laya
-import trafilatura
 from trafilatura import extract
 from trafilatura.metadata import extract_metadata
 
@@ -10,23 +8,12 @@ from adapt_spider.processors.base import BaseProcessor
 
 
 logger = logging.getLogger(__name__)
-
-#AGENT = laya.Agent(model="multilingual")
-
 class ACCGouvProcessor(BaseProcessor):
 
     def __init__(self, logger=None):
         self.logger = logger or logging.getLogger(__name__)
 
     def extract(self, tree):
-
-        # result = AGENT.predict(page_text, QUESTIONS)
-        # porteurs_laya = result["answers"]["porteur"]
-        # porteurs_laya_choice = porteurs_laya["choice"]
-        # porteurs_laya_proba = porteurs_laya["probabilities"]
-
-        # Extract page metadata
-        # metadata = extract_metadata(html)
 
         # Tableau Caractéristiques
         caracteristiques = {}

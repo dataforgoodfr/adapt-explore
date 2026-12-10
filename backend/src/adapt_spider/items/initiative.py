@@ -12,14 +12,16 @@ class InitiativeItem(scrapy.Item):
     url = scrapy.Field()
     image_url = scrapy.Field()
     aleas = scrapy.Field()
-    porteurs = scrapy.Field()
-    #porteurs_laya_choice = scrapy.Field()
-    #porteurs_laya_proba = scrapy.Field()
+    type_porteur_initiative = scrapy.Field()
+
     domaine = scrapy.Field()
     localisation = scrapy.Field()
     email = scrapy.Field()
     contact = scrapy.Field()
+    date = scrapy.Field()
     page_text = scrapy.Field()
 
     scraping_status = scrapy.Field()
     scraping_error = scrapy.Field()
+
+    source = scrapy.Field()

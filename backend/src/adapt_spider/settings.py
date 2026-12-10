@@ -35,7 +35,7 @@ PLAYWRIGHT_LAUNCH_OPTIONS = {
 LOG_LEVEL = "INFO"
 
 FEEDS = {
-    "data/%(name)s.json": {
+    "data/raw/%(name)s.json": {
         "format": "json",
         "encoding": "utf-8",
         "indent": 4,

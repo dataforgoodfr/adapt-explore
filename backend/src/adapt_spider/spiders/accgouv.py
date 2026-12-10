@@ -18,7 +18,7 @@ from adapt_spider.processors.accgouv import ACCGouvProcessor
 class ACCGouvSpider(scrapy.Spider):
     name = "accgouv"
     allowed_domains = ["www.adaptation-changement-climatique.gouv.fr"]
-    start_urls = ["https://www.adaptation-changement-climatique.gouv.fr/projets-locaux-financements/localisation#paragraph--21879"]
+    start_url = "https://www.adaptation-changement-climatique.gouv.fr/projets-locaux-financements/localisation#paragraph--21879"
 
     def __init__(self, *args, **kwargs):
 
@@ -56,56 +56,54 @@ class ACCGouvSpider(scrapy.Spider):
     # =============================
     async def start(self):
 
-        for url in self.start_urls:
+        yield scrapy.Request(
+            url=self.start_url,
+            callback=self.parse_map, # collect data from map, change this to make a generalisation
+            errback=self.check_access,
+            # Playwright is needed to access Javascript items in webpage
+            meta={
+                "playwright": True,
+                "playwright_page_methods": [
+                    PageMethod(
+                            "wait_for_selector",
+                            ".geolocation-location[data-lat][data-lng]",
+                            state="attached", # present in DOM even if hidden
+                            timeout=50000,
+                    ),
+                    PageMethod(
+                        "evaluate",
+                        """(() => {
+                            // Get all geographical records
+                            const elements = document.querySelectorAll(
+                                ".geolocation-location[data-lat][data-lng]"
+                            );
 
-            yield scrapy.Request(
-                url=url,
-                callback=self.parse_map, # collect data from map, change this to make a generalisation
-                errback=self.check_access,
-                # Playwright is needed to access Javascript items in webpage
-                meta={
-                    "playwright": True,
-                    "playwright_page_methods": [
-                        PageMethod(
-                                "wait_for_selector",
-                                ".geolocation-location[data-lat][data-lng]",
-                                state="attached", # present in DOM even if hidden
-                                timeout=50000,
-                        ),
-                        PageMethod(
-                            "evaluate",
-                            """(() => {
-                                // Get all geographical records
-                                const elements = document.querySelectorAll(
-                                    ".geolocation-location[data-lat][data-lng]"
-                                );
+                            const markers = [...elements].map((el, index) => {
+                                const url = el.querySelector(".location-content a[href]"); 
 
-                                const markers = [...elements].map((el, index) => {
-                                    const url = el.querySelector(".location-content a[href]"); 
+                                const name =
+                                    el.querySelector(".location-title")
+                                        ?.textContent.trim()
+                                    || link?.textContent.trim()
+                                    || null;
 
-                                    const name =
-                                        el.querySelector(".location-title")
-                                            ?.textContent.trim()
-                                        || link?.textContent.trim()
-                                        || null;
+                                return {
+                                    nom: name,
+                                    lat: Number(el.dataset.lat),
+                                    lng: Number(el.dataset.lng),
+                                    url: url
+                                        ? new URL(url.getAttribute("href"), document.baseURI).href
+                                        : null
+                                };
+                            });
 
-                                    return {
-                                        nom: name,
-                                        lat: Number(el.dataset.lat),
-                                        lng: Number(el.dataset.lng),
-                                        url: url
-                                            ? new URL(url.getAttribute("href"), document.baseURI).href
-                                            : null
-                                    };
-                                });
-
-                                return markers;
-                            })();
-                        """
-                        ),
-                    ],
-                }
-            )
+                            return markers;
+                        })();
+                    """
+                    ),
+                ],
+            }
+        )
 
     def check_access(self, response):
 
@@ -190,14 +188,12 @@ class ACCGouvSpider(scrapy.Spider):
             item["url"] = extracted_data.get("url") or marker.get("url")
             item["image_url"] = extracted_data.get("image_url")
             item["aleas"] = extracted_data.get("aleas")
-            item["porteurs"] = extracted_data.get("porteurs")
-            # item["porteurs_laya_choice"] = extracted_data.get("porteurs_laya_choice")
-            # item["porteurs_laya_proba"] = extracted_data.get("porteurs_laya_proba")
+            item["type_porteur_initiative"] = extracted_data.get("type_porteur_initiative")
             
             item["localisation"] = extracted_data.get("localisation") or marker.get("localisation")
             item["email"] = extracted_data.get("email") 
             item["contact"] = extracted_data.get("contact")
-            
+            item["date"] = extracted_data.get("date") # To complete ...
             item["page_text"] = extracted_data.get("page_text")
 
             item["scraping_status"] = "success"

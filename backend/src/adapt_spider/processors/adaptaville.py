@@ -1,96 +1,15 @@
 import re
-
-import laya
-import trafilatura
-from trafilatura import extract
-from trafilatura.metadata import extract_metadata
+import logging
 
 from adapt_spider.processors.base import BaseProcessor
 
-#AGENT = laya.Agent(model="multilingual")
-
-# LAYA settings
-QUESTIONS = {
-    "type_initiative": {
-            "type": "choice",
-            "instructions": "Quel type d'organisation est résponsable du projet ?",
-            "criteria": {
-                "collectivité": "municipalité, ville, département, région ou collectivité locale",
-                "entreprise": "Société privée ou entreprise commerciale",
-                "etat_et_operateur_public": "Gouvernement national, ministère ou opérateur public",
-                "association": "Association à but non lucratif, ONG ou fondation",
-                "recherche": "Université, institut de recherche ou laboratoire",
-                "mixte": "Partenariat impliquant différents types d'organisations",
-                "autre": "Organisation autre ou non identifiée"
-            }
-        },
-    "type_porteur_initiative": {
-        "type": "choice",
-        "instructions": "Quel type d'organisation est résponsable du projet ?",
-        "criteria": {
-            "collectivité": "municipalité, ville, département, région ou collectivité locale",
-            "entreprise": "Société privée ou entreprise commerciale",
-            "etat_et_operateur_public": "Gouvernement national, ministère ou opérateur public",
-            "association": "Association à but non lucratif, ONG ou fondation",
-            "recherche": "Université, institut de recherche ou laboratoire",
-            "mixte": "Partenariat impliquant différents types d'organisations",
-            "autre": "Organisation autre ou non identifiée"
-        }
-    },
-    "maturite": {
-            "type": "choice",
-            "instructions": "Quel type d'organisation est le propriétaire du projet ?",
-            "criteria": {
-                "collectivité": "municipalité, ville, département, région ou collectivité locale",
-                "entreprise": "Société privée ou entreprise commerciale",
-                "etat_et_operateur_public": "Gouvernement national, ministère ou opérateur public",
-                "association": "Association à but non lucratif, ONG ou fondation",
-                "recherche": "Université, institut de recherche ou laboratoire",
-                "mixte": "Partenariat impliquant différents types d'organisations",
-                "autre": "Organisation autre ou non identifiée"
-            }
-        },
-    "domaine": {
-        "type": "choice",
-        "instructions": "Quel type d'organisation est le propriétaire du projet ?",
-        "criteria": {
-            "collectivité": "municipalité, ville, département, région ou collectivité locale",
-            "entreprise": "Société privée ou entreprise commerciale",
-            "etat_et_operateur_public": "Gouvernement national, ministère ou opérateur public",
-            "association": "Association à but non lucratif, ONG ou fondation",
-            "recherche": "Université, institut de recherche ou laboratoire",
-            "mixte": "Partenariat impliquant différents types d'organisations",
-            "autre": "Organisation autre ou non identifiée"
-        }
-    },
-}
-""" DOMAINE
-- Bâtiment
-- Espace public et urbanisme
-- Eau
-- Agriculture et alimentation
-- Forêt et biodiversité
-- Santé et social
-- Mobilité et infrastructures
-- Économie et emploi
-- Culture et patrimoine
-- Gouvernance et organisation
-"""
-
+logger = logging.getLogger(__name__)
 class AdaptavilleProcessor(BaseProcessor):
 
-    def __init__(self):
-        pass
+    def __init__(self, logger=None):
+        self.logger = logger or logging.getLogger(__name__)
 
     def extract(self, tree):
-
-        # result = AGENT.predict(page_text, QUESTIONS)
-        # porteurs_laya = result["answers"]["porteur"]
-        # porteurs_laya_choice = porteurs_laya["choice"]
-        # porteurs_laya_proba = porteurs_laya["probabilities"]
-
-        # Extract page metadata
-        # metadata = extract_metadata(html)
         
         # Type de projet (mapping translation)
         type_initiative =  tree.xpath("//p[contains(normalize-space(.), \"Type(s) d'action(s)\")]/following-sibling::div//a/text()")
@@ -122,15 +41,15 @@ class AdaptavilleProcessor(BaseProcessor):
             '"PORTEUR", "porteur"), "porteur")]'
         )
 
-        porteurs = None
+        type_porteur_initiative = None
 
         for element in porteur_elements:
             if element.tag in ("b", "strong"):
-                porteurs = element.getparent().text_content().strip()
-                porteurs = re.sub(
+                type_porteur_initiative = element.getparent().text_content().strip()
+                type_porteur_initiative = re.sub(
                         r"^Porteur(?:·se)? de projet\s*:\s*",
                         "",
-                        porteurs,
+                        type_porteur_initiative,
                         flags=re.IGNORECASE
                     ).strip()
                 break
@@ -145,6 +64,7 @@ class AdaptavilleProcessor(BaseProcessor):
         localisation = tree.xpath("normalize-space(//*[@id='adresse'])")
 
         # Maturite (JEV)
+
 
         # Commentaire 
 
@@ -189,11 +109,10 @@ class AdaptavilleProcessor(BaseProcessor):
             "url": urls,
             "image_url": image_url,
             "aleas": aleas,
-            "porteurs": porteurs,
+            "type_porteur_initiative": type_porteur_initiative,
             "domaine":domaine,
             "localisation": localisation,
-            #"porteurs_laya_choice": porteurs_laya_choice,
-            #"porteurs_laya_proba": porteurs_laya_proba,
             "email": contact_data["email"],
-            "contact": contact_data["contact"],
+            "contact": contact_data["contact"]
         }
+       

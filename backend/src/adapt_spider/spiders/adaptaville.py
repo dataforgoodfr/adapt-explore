@@ -21,14 +21,14 @@ from adapt_spider.processors.adaptaville import AdaptavilleProcessor
 class AdaptavilleSpider(scrapy.Spider):
     name = "adaptaville"
     allowed_domains = ["adaptaville.fr"]
-    start_urls = ["https://www.adaptaville.fr/carte"]
+    start_url = "https://www.adaptaville.fr/carte"
 
     def __init__(self, *args, **kwargs):
 
         # Initialise Driver
         super().__init__(*args, **kwargs)
 
-        self.processor = AdaptavilleProcessor()
+        self.processor = AdaptavilleProcessor(logger=self.logger)
         self.progress = None
         self.progress_task = None
 
@@ -59,57 +59,55 @@ class AdaptavilleSpider(scrapy.Spider):
     # =============================
     async def start(self):
 
-        for url in self.start_urls:
+        yield scrapy.Request(
+            url=self.start_url,
+            callback=self.parse_map, # collect data from map, change this to make a generalisation
+            errback=self.handle_error,
+            # Playwright is needed to access Javascript items in webpage
+            meta={
+                "playwright": True,
+                "playwright_page_methods": [
+                    PageMethod(
+                        "wait_for_function",
+                        """() => window.map &&
+                        typeof window.map.eachLayer === 'function'""",
+                        timeout=50000,
+                    ),
+                    PageMethod(
+                        "evaluate",
+                        """() => {
+                            const markers = [];
 
-            yield scrapy.Request(
-                url=url,
-                callback=self.parse_map, # collect data from map, change this to make a generalisation
-                errback=self.handle_error,
-                # Playwright is needed to access Javascript items in webpage
-                meta={
-                    "playwright": True,
-                    "playwright_page_methods": [
-                        PageMethod(
-                            "wait_for_function",
-                            """() => window.map &&
-                            typeof window.map.eachLayer === 'function'""",
-                            timeout=50000,
-                        ),
-                        PageMethod(
-                            "evaluate",
-                            """() => {
-                                const markers = [];
+                            window.map.eachLayer(layer => {
+                                if (!(layer instanceof L.Marker)) return;
 
-                                window.map.eachLayer(layer => {
-                                    if (!(layer instanceof L.Marker)) return;
+                                const popup = layer.getPopup();
+                                if (!popup) return;
 
-                                    const popup = layer.getPopup();
-                                    if (!popup) return;
+                                const html = popup.getContent();
+                                const doc = new DOMParser().parseFromString(html, "text/html");
 
-                                    const html = popup.getContent();
-                                    const doc = new DOMParser().parseFromString(html, "text/html");
+                                const titleElement = doc.querySelector("a");
+                                const rawHref = titleElement?.getAttribute("href");
+                                const localisation = doc.querySelector('br')?.nextSibling?.textContent.trim();
 
-                                    const titleElement = doc.querySelector("a");
-                                    const rawHref = titleElement?.getAttribute("href");
-                                    const localisation = doc.querySelector('br')?.nextSibling?.textContent.trim();
-
-                                    markers.push({
-                                        nom: titleElement?.textContent?.trim() || null,
-                                        url: rawHref
-                                            ? new URL(rawHref, window.location.href).href
-                                            : null,
-                                        localisation: localisation,
-                                        lat: layer.getLatLng().lat,
-                                        lng: layer.getLatLng().lng,
-                                    });
+                                markers.push({
+                                    nom: titleElement?.textContent?.trim() || null,
+                                    url: rawHref
+                                        ? new URL(rawHref, window.location.href).href
+                                        : null,
+                                    localisation: localisation,
+                                    lat: layer.getLatLng().lat,
+                                    lng: layer.getLatLng().lng,
                                 });
+                            });
 
-                                return markers;
-                            }"""
-                        ),
-                    ],
-                }
-            )
+                            return markers;
+                        }"""
+                    ),
+                ],
+            }
+        )
 
     # =============================
     # Extract Leaflet markers
@@ -171,9 +169,7 @@ class AdaptavilleSpider(scrapy.Spider):
                 item["url"] = extracted_data.get("url") or marker.get("url")
                 item["image_url"] = extracted_data.get("image_url")
                 item["aleas"] = extracted_data.get("aleas")
-                item["porteurs"] = extracted_data.get("porteurs")
-                # item["porteurs_laya_choice"] = extracted_data.get("porteurs_laya_choice")
-                # item["porteurs_laya_proba"] = extracted_data.get("porteurs_laya_proba")
+                item["type_porteur_initiative"] = extracted_data.get("type_porteur_initiative")
                 item["domaine"] = extracted_data.get("domaine")
 
                 item["localisation"] = (
@@ -183,8 +179,11 @@ class AdaptavilleSpider(scrapy.Spider):
 
                 item["email"] = extracted_data.get("email")
                 item["contact"] = extracted_data.get("contact")
+                item["date"] = extracted_data.get("date") # To complete ...
                 item["page_text"] = extracted_data.get("page_text")
 
+                item["source"] = self.name
+                
                 item["scraping_status"] = "success"
                 item["scraping_error"] = None
 
