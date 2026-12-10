@@ -6,3 +6,23 @@
   font-optical-sizing: auto;
   color: #03573f;
 }
+
+@theme {
+  --color-adapt-green: #03573f;
+  --color-adapt-lime: #cdf547;
+}
+
+/* Focus clavier visible sur fond clair comme sur fond sombre */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-adapt-green);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #fff;
+  }
+
+  /* Cibles des liens d'évitement : focus programmatique sans contour */
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
