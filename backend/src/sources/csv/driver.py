@@ -1,7 +1,10 @@
+from collections.abc import Iterator
+
 import requests
-from typing import Iterator
+
 from common.base import BaseDriver
 from common.contracts import RawBatch
+
 
 class CsvDriver(BaseDriver):
     """Driver pour extraire des données du CSV depuis un URL."""

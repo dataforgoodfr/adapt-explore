@@ -1,7 +1,9 @@
-import boto3
 import json
+
+import boto3
+
 from common.contracts import RawBatch
-from common.setting import S3_ENDPOINT_URL, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET
+from common.setting import S3_ACCESS_KEY, S3_BUCKET, S3_ENDPOINT_URL, S3_SECRET_KEY
 
 S3_CLIENT = boto3.client(
     service_name='s3',
