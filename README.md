@@ -16,11 +16,16 @@ Nous utilisont [NocoDB](https://docs.nocodb.com/) comme application d'administra
 
 Une fois démarrée l'application est disponible sur `http://localhost:3333`.
 
-Aucun paramétrages n'aient fait au démarrage de l'application donc à son premier lancement il vous faudra :
+Au démarrage de NocoDB, l'utilisateur super admin est créé automatiquement (via `NC_ADMIN_EMAIL` / `NC_ADMIN_PASSWORD`, voir `.env`).
 
-- Créer un utilisateur super admin
-- Créer une intégration de la base de données `adpat_explore`
-- Ajouter cette intégration comme source de donnée
+Une fois l'infrastructure démarrée, créer l'intégration de la base de données `adapt_explore` (connexion `db:5432`, schéma `public`) avec le script prévu à cet effet :
+
+```
+# depuis le dossier ./database
+uv run --env-file ../.env scripts/init_integration_nocodb.py
+```
+
+Il ne reste ensuite plus qu'à ajouter cette intégration comme source de donnée dans l'interface NocoDB.
 
 ## Variables d'environnement
 
