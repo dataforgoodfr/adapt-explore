@@ -90,4 +90,29 @@ Dans le dossier `./frontend`
 
 ```
 npm run db:introspect
+
+```
+## Stockage des données brutes (RustFS)
+
+RustFS est démarré automatiquement avec Docker Compose.
+
+Deux interfaces sont disponibles :
+
+http://localhost:9000 : API S3 utilisée par le backend Python
+
+http://localhost:9001 : Interface graphique d'administration RustFS
+
+Pour accéder à la console RustFS, utiliser les identifiants configurés dans le fichier .env :
+
+```
+S3_ACCESS_KEY : identifiant.
+S3_SECRET_KEY : clé secrète.
+```
+Le bucket utilisé par défaut est raw (S3_BUCKET).
+
+Les données sont persistées dans le volume Docker s3_data.
+
+Pour démarrer uniquement RustFS :
+```
+docker compose up -d s3
 ```
