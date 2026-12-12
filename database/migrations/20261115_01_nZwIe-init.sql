@@ -1,14 +1,28 @@
 -- init
 -- depends 
 
-CREATE TABLE localisations (
-  id serial CONSTRAINT localisations_pk PRIMARY KEY,
-  geo_point point NOT NULL,
-  ville text,
-  code_postale text,
-  region text,
-  departement text,
-  pays text
+CREATE TABLE pays (
+  id serial CONSTRAINT pays_pk PRIMARY KEY,
+  nom text,
+  geometrie polygon
+);
+
+CREATE TABLE regions (
+  id serial CONSTRAINT regions_pk PRIMARY KEY,
+  nom text,
+  geometrie polygon
+);
+
+CREATE TABLE departements (
+  id serial CONSTRAINT departements_pk PRIMARY KEY,
+  nom text,
+  geometrie polygon
+);
+
+CREATE TABLE villes (
+  id serial CONSTRAINT villes_pk PRIMARY KEY,
+  nom text,
+  geometrie point
 );
 
 CREATE TABLE aleas (
@@ -24,10 +38,43 @@ CREATE TABLE initiatives (
   liens text,
   images text,
   description text,
-  alea_id integer REFERENCES aleas,
+  domaines text,
   type_porteur_initiative text,
   nom_porteur text,
-  localisation integer REFERENCES localisations
+  pays integer REFERENCES pays,
+  region integer REFERENCES regions,
+  departement integer REFERENCES departements,
+  ville integer REFERENCES villes
+);
+
+CREATE TABLE aleas_initiatives (
+  id serial CONSTRAINT aleas_initiatives_pk PRIMARY KEY,
+  alea_id integer REFERENCES aleas,
+  initiative_id integer REFERENCES initiatives
+);
+
+CREATE TABLE pays_initiatives (
+  id serial CONSTRAINT pays_initiatives_pk PRIMARY KEY,
+  pays_id integer REFERENCES pays,
+  initiative_id integer REFERENCES initiatives
+);
+
+CREATE TABLE regions_initiatives (
+  id serial CONSTRAINT regions_initiatives_pk PRIMARY KEY,
+  region_id integer REFERENCES regions,
+  initiative_id integer REFERENCES initiatives
+);
+
+CREATE TABLE departements_initiatives (
+  id serial CONSTRAINT departements_initiatives_pk PRIMARY KEY,
+  departement_id integer REFERENCES departements,
+  initiative_id integer REFERENCES initiatives
+);
+
+CREATE TABLE villes_initiatives (
+  id serial CONSTRAINT villes_initiatives_pk PRIMARY KEY,
+  ville_id integer REFERENCES villes,
+  initiative_id integer REFERENCES initiatives
 );
 
 CREATE TABLE sources (
