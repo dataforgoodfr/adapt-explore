@@ -6,7 +6,7 @@ from trafilatura import extract
 
 class BaseProcessor(ABC):
 
-    def process(self, html_content):
+    def process(self, html_content, lien_ressource=None):
 
         tree = html.fromstring(html_content)
         page_text = extract(
@@ -18,6 +18,7 @@ class BaseProcessor(ABC):
         )
         data = self.extract(tree)
         data["page_text"] = page_text
+        data["lien_ressource"] = lien_ressource
         return self.normalize(data)
 
     @abstractmethod

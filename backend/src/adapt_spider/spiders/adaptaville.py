@@ -1,4 +1,3 @@
-
 import scrapy
 
 from scrapy import signals
@@ -155,7 +154,10 @@ class AdaptavilleSpider(scrapy.Spider):
     # =============================
     def parse_detail(self, response, markers):
         try:
-            extracted_data = self.processor.process(response.text)
+            extracted_data = self.processor.process(
+                response.text, 
+                lien_ressource=response.url,
+                )
 
             for marker in markers:
                 item = InitiativeItem()
@@ -166,7 +168,8 @@ class AdaptavilleSpider(scrapy.Spider):
 
                 item["type_initiative"] = extracted_data.get("type_initiative")
                 item["description"] = extracted_data.get("description")
-                item["url"] = extracted_data.get("url") or marker.get("url")
+                item["url_externe"] = extracted_data.get("url") or marker.get("url")
+                item["lien_ressource"] = extracted_data.get("lien_ressource")
                 item["image_url"] = extracted_data.get("image_url")
                 item["aleas"] = extracted_data.get("aleas")
                 item["type_porteur_initiative"] = extracted_data.get("type_porteur_initiative")
@@ -227,7 +230,7 @@ class AdaptavilleSpider(scrapy.Spider):
         item = InitiativeItem()
 
         item["nom"] = marker.get("nom")
-        item["url"] = url
+        item["url_externe"] = url
         item["lat"] = marker.get("lat")
         item["lng"] = marker.get("lng")
 

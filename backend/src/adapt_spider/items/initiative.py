@@ -9,7 +9,8 @@ class InitiativeItem(scrapy.Item):
 
     type_initiative = scrapy.Field()
     description = scrapy.Field()
-    url = scrapy.Field()
+    url_externe = scrapy.Field()
+    lien_ressource = scrapy.Field()
     image_url = scrapy.Field()
     aleas = scrapy.Field()
     type_porteur_initiative = scrapy.Field()
