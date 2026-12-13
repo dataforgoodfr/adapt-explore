@@ -1,7 +1,9 @@
+import { connection } from "next/server";
 import { InitiativeService } from "@/services/initiative.service";
 import InitiativeCard from "./initiative-card";
 
 export default async function DiscoverInitiatives() {
+  await connection();
   const items = await InitiativeService.randomInitiatives(3);
   if (items.length === 0) return null;
   return (
