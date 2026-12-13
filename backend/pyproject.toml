@@ -17,6 +17,10 @@ dependencies = [
     "pandas>=2.2.3",
     "pytest>=9.2.0",
     "requests>=2.32.3",
+    "laya>=0.6.0",
+    "scrapy>=2.20.0",
+    "scrapy-playwright>=0.0.48",
+    "trafilatura>=2.4.0",
 ]
 
 [dependency-groups]
