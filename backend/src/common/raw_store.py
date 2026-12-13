@@ -1,7 +1,7 @@
 import logging
 
 import boto3
-import botocore
+from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
 from common.setting import S3_ACCESS_KEY, S3_ENDPOINT_URL, S3_SECRET_KEY
@@ -34,7 +34,7 @@ def s3_connect():
         )
         # Vérifie la connexion en récupérant la liste des buckets
         s3.list_buckets()
-    except botocore.exceptions.ClientError:
+    except ClientError:
         logger.exception("Cannot connect to s3")
         return None
     logger.info("s3 connected")
