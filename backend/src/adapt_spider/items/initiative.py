@@ -1,5 +1,6 @@
-
 import scrapy
+from typing import Literal, Optional, Union
+from pydantic import BaseModel, Field
 
 class InitiativeItem(scrapy.Item):
 
@@ -26,3 +27,23 @@ class InitiativeItem(scrapy.Item):
     scraping_error = scrapy.Field()
 
     source = scrapy.Field()
+
+
+class LocalisationGenerale(BaseModel):
+    categorie: Literal["generale"] = "generale"
+    niveau: Literal["etranger", "pays", "region", "departement", "epci", "zone_geographique"]
+    libelle: str  # ex: "Île-de-France", "Bassin de la Seine", "France"
+    code_officiel: Optional[str] = None  # ex: "11" (INSEE région), "75 - Paris"
+
+class LocalisationPrecise(BaseModel):
+    categorie: Literal["precise"] = "precise"
+    libelle: Optional[str] = None  # ex: "École maternelle Emeriau", "Grenoble"
+    commune: Optional[str] = None
+    code_postal: Optional[str] = None
+    code_departement: Optional[str] = None
+    coords: Optional[tuple[float, float]] = Field(
+        default=None, description="[lat, lng]"
+    )
+
+# Union discriminée : Python/Pydantic sait automatiquement quel type instancier
+LocalisationItem = Union[LocalisationGenerale, LocalisationPrecise]
