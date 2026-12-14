@@ -155,85 +155,62 @@ class AdaptavilleSpider(scrapy.Spider):
     def parse_detail(self, response, markers):
         try:
             extracted_data = self.processor.process(
-                response.text, 
+                response.text,
                 lien_ressource=response.url,
-                )
-
-            for marker in markers:
-                item = InitiativeItem()
-
-                item["nom"] = marker.get("nom")
-                item["lat"] = marker.get("lat")
-                item["lng"] = marker.get("lng")
-
-                item["type_initiative"] = extracted_data.get("type_initiative")
-                item["description"] = extracted_data.get("description")
-                item["url_externe"] = extracted_data.get("url") or marker.get("url")
-                item["lien_ressource"] = extracted_data.get("lien_ressource")
-                item["image_url"] = extracted_data.get("image_url")
-                item["aleas"] = extracted_data.get("aleas")
-                item["type_porteur_initiative"] = extracted_data.get("type_porteur_initiative")
-                item["domaine"] = extracted_data.get("domaine")
-
-                item["localisation"] = (
-                    marker.get("localisation")
-                    or extracted_data.get("localisation")
-                )
-
-                item["email"] = extracted_data.get("email")
-                item["contact"] = extracted_data.get("contact")
-                item["date"] = extracted_data.get("date") # To complete ...
-                item["page_text"] = extracted_data.get("page_text")
-
-                item["source"] = self.name
-                
-                item["scraping_status"] = "success"
-                item["scraping_error"] = None
-
-                yield item
-
-        except Exception as exc:
-            self.logger.exception(
-                f"Error processing detail page: {response.url}"
             )
 
-            for marker in markers:
-                yield self.build_failed_item(
-                    response.url,
-                    marker,
-                    str(exc),
-                )
+            first_marker = markers[0] if markers else {}
+            item = InitiativeItem()
+
+            item["nom"] = first_marker.get("nom")
+            item["type_initiative"] = extracted_data.get("type_initiative")
+            item["description"] = extracted_data.get("description")
+            item["url_externe"] = extracted_data.get("url") or first_marker.get("url")
+            item["lien_ressource"] = extracted_data.get("lien_ressource")
+            item["image_url"] = extracted_data.get("image_url")
+            item["aleas"] = extracted_data.get("aleas")
+            item["type_porteur_initiative"] = extracted_data.get("type_porteur_initiative")
+            item["domaine"] = extracted_data.get("domaine")
+
+            # Liste unifiée des localisations (Générale ou Précise)
+            item["localisations"] = self.processor.build_localisations(
+                markers,
+                fallback_localisation=extracted_data.get("localisation"),
+            )
+
+            item["email"] = extracted_data.get("email")
+            item["contact"] = extracted_data.get("contact")
+            item["date"] = extracted_data.get("date")
+            item["page_text"] = extracted_data.get("page_text")
+
+            item["source"] = self.name
+            item["scraping_status"] = "success"
+            item["scraping_error"] = None
+
+            yield item
+
+        except Exception as exc:
+            self.logger.exception(f"Error processing detail page: {response.url}")
+            yield self.build_failed_item(response.url, markers, str(exc))
 
         finally:
             self.advance_progress()
 
     def handle_error(self, failure):
         request = failure.request
+        self.logger.error(f"Request failed: {request.url} - {failure.value}")
 
-        self.logger.error(
-            f"Request failed: {request.url} - {failure.value}"
-        )
+        markers = request.cb_kwargs.get("markers") or []
+        yield self.build_failed_item(request.url, markers, str(failure.value))
+        self.advance_progress()
 
-        markers = request.cb_kwargs.get("markers")
-
-        if markers:
-            for marker in markers:
-                yield self.build_failed_item(
-                    request.url,
-                    marker,
-                    str(failure.value),
-                )
-
-            self.advance_progress()
-
-    def build_failed_item(self, url, marker, error):
+    def build_failed_item(self, url, markers, error):
+        first_marker = markers[0] if markers else {}
         item = InitiativeItem()
 
-        item["nom"] = marker.get("nom")
+        item["nom"] = first_marker.get("nom")
         item["url_externe"] = url
-        item["lat"] = marker.get("lat")
-        item["lng"] = marker.get("lng")
-
+        item["localisations"] = self.processor.build_localisations(markers)
         item["scraping_status"] = "failed"
         item["scraping_error"] = error
 

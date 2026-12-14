@@ -1,9 +1,32 @@
+import html
 import re
 import logging
 
 from adapt_spider.processors.base import BaseProcessor
+from adapt_spider.items.initiative import (
+    LocalisationGenerale,
+    LocalisationPrecise,
+)
 
 logger = logging.getLogger(__name__)
+
+REGIONS_FR = {
+    "auvergne-rhône-alpes", "bourgogne-franche-comté", "bretagne",
+    "centre-val de loire", "corse", "grand est", "hauts-de-france",
+    "île-de-france", "normandie", "nouvelle-aquitaine", "occitanie",
+    "pays de la loire", "provence-alpes-cote d'azur",
+    "provence-alpes-côte d'azur", "guadeloupe", "martinique",
+    "guyane", "la réunion", "mayotte",
+}
+
+EPCI_KEYWORDS = (
+    "plaine commune", "grand paris", "métropole", "communauté de communes",
+    "communauté d'agglomération", "communauté urbaine", "eptb",
+)
+
+ZONE_KEYWORDS = ("bassin ", "parc naturel", "massif ", "vallée ")
+
+
 class AdaptavilleProcessor(BaseProcessor):
 
     def __init__(self, logger=None):
@@ -115,4 +138,67 @@ class AdaptavilleProcessor(BaseProcessor):
             "email": contact_data["email"],
             "contact": contact_data["contact"]
         }
-       
+    
+    def build_localisations(
+        self, markers: list[dict], fallback_localisation: Optional[str] = None
+    ) -> list[dict]:
+        """Transforme et déduplique les marqueurs d'une même fiche en objets LocalisationItem."""
+        seen = set()
+        results = []
+
+        # Si aucun marqueur GPS n'est associé mais qu'une adresse existe sur la page
+        raw_entries = markers or [
+            {"localisation": fallback_localisation, "lat": None, "lng": None}
+        ]
+
+        for m in raw_entries:
+            raw_label = m.get("localisation") or fallback_localisation or ""
+            label = " ".join(html.unescape(raw_label).split()).strip()
+            lat, lng = m.get("lat"), m.get("lng")
+
+            loc_obj = self._classify_single_location(label, lat, lng)
+            if loc_obj is None:
+                continue
+
+            # Clé de déduplication (évite 2 marqueurs identiques sur la même fiche)
+            dedup_key = (
+                loc_obj.categorie,
+                loc_obj.libelle,
+                getattr(loc_obj, "coords", None),
+            )
+            if dedup_key not in seen:
+                seen.add(dedup_key)
+                # model_dump() garantit la sérialisation JSON native par Scrapy
+                results.append(loc_obj.model_dump())
+
+        return results
+
+    def _classify_single_location(
+        self, label: str, lat: Optional[float], lng: Optional[float]
+    ) -> Optional[Union[LocalisationGenerale, LocalisationPrecise]]:
+        low = label.lower()
+
+        if not label and (lat is None or lng is None):
+            return None
+
+        if low in ("france", "france métropolitaine", "national"):
+            return LocalisationGenerale(niveau="pays", libelle=label)
+
+        if low in ("étranger", "international"):
+            return LocalisationGenerale(niveau="etranger", libelle=label)
+
+        if low in REGIONS_FR:
+            return LocalisationGenerale(niveau="region", libelle=label)
+
+        if any(k in low for k in EPCI_KEYWORDS):
+            return LocalisationGenerale(niveau="epci", libelle=label)
+
+        if any(low.startswith(k) for k in ZONE_KEYWORDS):
+            return LocalisationGenerale(niveau="zone_geographique", libelle=label)
+
+        # Sinon : localisation précise (commune, établissement ou point GPS)
+        coords = (float(lat), float(lng)) if (lat is not None and lng is not None) else None
+        return LocalisationPrecise(
+            libelle=label or None,
+            coords=coords,
+        )
