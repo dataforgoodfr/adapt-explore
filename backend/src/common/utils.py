@@ -4,19 +4,7 @@ import scrapy
 
 import json
 from pathlib import Path
-
-def save_processed(initiatives: list[dict], output_path: Path) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with output_path.open("w", encoding="utf-8") as f:
-        for initiative in initiatives:
-            json.dump(
-                initiative,
-                f,
-                ensure_ascii=False,
-                default=str,
-            )
-            f.write("\n")
+from scrapy.item import Item
 
 # ********************************
 # SCRAPY ITEMS 
@@ -53,6 +41,19 @@ class InitiativeItem(scrapy.Item):
     scraping_error = scrapy.Field()
 
     source = scrapy.Field()
+
+
+def save_processed(initiatives, output_path: Path) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    data = [
+        dict(item) if isinstance(item, Item) else item
+        for item in initiatives
+    ]
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+
 
 # ********************************
 # REGEX CLASSIFICATION

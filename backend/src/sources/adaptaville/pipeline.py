@@ -14,7 +14,6 @@ from spacy.tokens import Doc
 from pathlib import Path
 from tqdm import tqdm
 
-
 from .validation import validate_raw_record
 from common.utils import (
     ALEAS_REGEX,
@@ -212,8 +211,8 @@ class AdaptavilleProcessor(BaseTextProcessor):
         porteur_label = unique_label(porteur_matches)
 
         data["type_porteur_initiative"] = porteur_label
-        data["type_porteur_candidates_regex"] = porteur_matches
-        data["type_porteur_regex_matches"] = list(porteur_matches)
+        data["type_porteur_initiative_candidates_regex"] = porteur_matches
+        data["type_porteur_initiative_regex_matches"] = list(porteur_matches)
 
         # ------------------------------------------
         # Maturité
@@ -285,7 +284,7 @@ class AdaptavillePipeline:
 
     def process_batch(self, batch) -> Iterator[InitiativeItem]:
 
-        for raw_record in batch.records:
+        for raw_record in tqdm(batch.records,  desc="Processing records"):
             validate_raw_record(raw_record)
             if raw_record["scraping_status"] != "success":
                 continue
@@ -297,11 +296,7 @@ class AdaptavillePipeline:
 
             self.seen_urls.add(url)
             extracted = self.processor.process(raw_record["html"])
-            for marker in tqdm(
-                raw_record.get("markers", []),
-                desc="Processing markers",
-                unit="marker",
-            ):
+            for marker in raw_record.get("markers", []):
 
                 item = InitiativeItem()
 
@@ -362,7 +357,7 @@ def run():
     else:
         raise RuntimeError("Adaptaville driver healthcheck failed")
 
-    output_path = Path("data/processed/adaptaville.jsonl")
+    output_path = Path("data/processed/adaptaville.json")
     save_processed(initiatives, output_path)
 
     print(f"Saved {len(initiatives)} initiatives to {output_path}")

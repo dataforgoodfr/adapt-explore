@@ -192,7 +192,7 @@ class AdaptavilleSpider(scrapy.Spider):
                     "playwright": True,
                 },
             )
-            # break # REMOVE
+            #break # REMOVE (just for testing)
 
     # -------------------
     # Extract raw detail page
