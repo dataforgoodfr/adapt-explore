@@ -1,9 +1,16 @@
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 
 from common.contracts import RawBatch
 
+import spacy
 
+from spacy.language import Language
+from spacy.tokens import Doc
+
+from lxml import html
+from trafilatura import extract
 class BaseDriver(ABC):
     @abstractmethod
     def validate_config(self, config: dict) -> None:
@@ -16,3 +23,62 @@ class BaseDriver(ABC):
     @abstractmethod
     def healthcheck(self, config: dict) -> bool:
         """La source est joignable ? """
+
+
+class BaseTextProcessor(ABC):
+
+    def __init__(
+        self,
+        nlp=None,
+        model_name: str = "fr_core_news_sm",
+    ):
+        self.nlp = nlp if nlp is not None else spacy.load(model_name)
+
+    def process(self, html_content: str) -> dict:
+
+        tree = html.fromstring(html_content)
+
+        text = extract(
+            html_content,
+            include_comments=False,
+            include_tables=True,
+            include_links=False,
+            favor_precision=True,
+        ) or ""
+
+        text = self.clean_text(text)
+
+        doc = self.nlp(text)
+
+        # Source-specific extraction
+        data = self.extract(tree, doc)
+
+        # Common linguistic metadata
+        data.update({
+            "text": text,
+            # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT
+        })
+
+        return self.normalize(data)
+
+    @staticmethod
+    def clean_text(text: str) -> str:
+        return re.sub(r"\s+", " ", text).strip()
+
+    @staticmethod
+    def extract_entities(doc: Doc) -> list[dict]:
+        return [
+            {
+                "text": ent.text,
+                "label": ent.label_,
+                "context": ent.sent.text,
+            }
+            for ent in doc.ents
+        ]
+
+    @abstractmethod
+    def extract(self, tree, doc: Doc) -> dict:
+        pass
+
+    def normalize(self, data: dict) -> dict:
+        return data
