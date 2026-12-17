@@ -1,5 +1,5 @@
 fields:
-  - name: titre_initiative
+  - name: titre
     label: "Titre de l'initiative"
     type: string
     input_type: text
