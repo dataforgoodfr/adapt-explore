@@ -6,7 +6,7 @@ fields:
     required: true
     multiple: false
 
-  - name: description_initiative
+  - name: description
     label: "Description de l'initiative"
     type: string
     input_type: textarea
