@@ -13,7 +13,7 @@ fields:
     required: true
     multiple: false
 
-  - name: lien_ressource
+  - name: liens
     label: "Lien vers la ressource"
     type: string
     format: uri
