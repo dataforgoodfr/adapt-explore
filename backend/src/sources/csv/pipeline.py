@@ -11,6 +11,11 @@ def run(url: str):
 
     # Instanciation du Driver CSV de /csv/driver.py
     driver = CsvDriver()
+
+    # Avertissement seulement : un HEAD refusé ne doit pas bloquer l'import
+    if not driver.healthcheck(config):
+        print("Attention : la source ne répond pas au healthcheck")
+
     # Vérification de la présence de l'URL
     driver.validate_config(config)
 
@@ -28,6 +33,6 @@ def run(url: str):
         uploaded_keys.append(key)
 
     # Création du manifeste qui sert à manifester la réussite du versement
-    upload_manifest(config["source"], started_at, run_id, uploaded_keys)
+    upload_manifest(config["source"], started_at, run_id, uploaded_keys, url)
     
     print("Fait ! Les données sont dans le S3.")
