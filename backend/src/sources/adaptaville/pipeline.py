@@ -259,8 +259,8 @@ class AdaptavilleProcessor(BaseTextProcessor):
         
         aleas = []
         for risk in risk_evidence:
-            if risk in mapping_aleas.keys():
-                aleas.append(mapping_aleas.get(risk)) 
+            if risk in mapping_aleas:
+                aleas.append(mapping_aleas[risk])
 
         data["aleas"] = aleas
         return data
