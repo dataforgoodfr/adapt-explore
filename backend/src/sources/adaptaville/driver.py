@@ -28,7 +28,7 @@ class AdaptavilleDriver(BaseDriver):
 
         self.validate_config(config)
 
-        # Create data directories (S3 not yet implemented)
+        # Create data directories (S3 CONNECTION NOT IMPLEMENTED YET)
         RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
         PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
