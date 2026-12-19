@@ -23,6 +23,8 @@ from common.utils import (
     PORTEUR_REGEX,
     MATURITE_REGEX,
     TYPE_INITIATIVE_REGEX,
+    TEL_REGEX,
+    MAIL_REGEX,
     regex_matches,
     unique_label,
     save_processed
@@ -110,26 +112,14 @@ class AdaptavilleProcessor(BaseTextProcessor):
         localisation = tree.xpath("normalize-space(//*[@id='adresse'])")
 
         # Contact information
-        contact_elements = tree.xpath('//*[@id="texte-intro-contacts"]')
-
-        contact = None
-        email = None
-
-        if contact_elements:
-            element = contact_elements[0]
-
-            contact = [
-                x.strip()
-                for x in element.xpath('.//text()')
-                if x.strip()
-            ]
-
-            for link in element.xpath('.//a[@href]'):
-                href = link.get("href", "").strip()
-
-                if href.lower().startswith("mailto:"):
-                    email = href[7:].split("?")[0].strip()
-                    break
+        page_text = " ".join(tree.xpath("//text()"))
+        contact = list(dict.fromkeys(
+            TEL_REGEX.findall(page_text)
+        ))
+        email = list(dict.fromkeys(
+            match.lower()
+            for match in MAIL_REGEX.findall(page_text)
+        ))
 
         # Application domain
         domaine_raw = []
@@ -146,25 +136,6 @@ class AdaptavilleProcessor(BaseTextProcessor):
         date_elements = tree.xpath('//input[@id="date-publication"]/@value')
         date = date_elements[0] if date_elements else None
 
-        # Sites Pilotes (Not in use)
-        """
-        pilot_sites = tree.xpath(
-            '//h3[contains(translate(normalize-space(.), '
-            '"ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), '
-            '"site(s) pilote(s)")]/ancestor::section[1]'
-            '//ul[@id="adresses"]/li[not(contains(@style, "display: none"))]'
-        )
-
-        pilot_sites = [
-            site for site in pilot_sites
-            if site.xpath('.//input[@id and contains(@id, "adresses-pointer-")]/@value')
-            and site.xpath('.//input[@id and contains(@id, "adresses-pointer-")]/@value')[0].strip()
-        ]
-
-        if pilot_sites:
-            type_initiative_raw = "initiative de terrain"
-        """
-
         return {
             "type_initiative_raw": type_initiative_raw,
             "type_porteur_initiative_raw": type_porteur_raw,
@@ -177,7 +148,6 @@ class AdaptavilleProcessor(BaseTextProcessor):
             "email": email,
             "contact": contact,
             "date": date,
-            "text": tree.text_content(),
         }
     
     def normalize(self, data: dict) -> dict:
@@ -229,7 +199,7 @@ class AdaptavilleProcessor(BaseTextProcessor):
         is_evaluated = "evaluation" in maturity_matches
         is_idea = "idee" in maturity_matches
 
-        # Prioritize the most advanced explicitly evidenced state. (correct order?)
+        # Prioritize the most advanced
         if is_deployed:
             maturity = "déployé"
         
@@ -281,7 +251,7 @@ class AdaptavilleProcessor(BaseTextProcessor):
         data["aleas"] = risk_candidates
         """
 
-        # Plus simple mapping selon aleas du site (https://www.adaptaville.fr/alea-climatique)
+        # Plus simple => mapping selon aleas du site (https://www.adaptaville.fr/alea-climatique)
         mapping_aleas = {"canicules":"Canicule et chaleur",
                          "fortes précitipations":"Inondation pluviale",
                          "inodations":"Inondation fluviale",
@@ -291,6 +261,8 @@ class AdaptavilleProcessor(BaseTextProcessor):
         for risk in risk_evidence:
             if risk in mapping_aleas.keys():
                 aleas.append(mapping_aleas.get(risk)) 
+
+        import pdb; pdb.set_trace()
 
         data["aleas"] = aleas
         return data
@@ -367,7 +339,7 @@ def run():
     pipeline = AdaptavillePipeline()
 
     initiatives = []
-    if RAW_DATA_FILE.exists():
+    if RAW_DATA_FILE.exists(): # Change this with S3 check
         print(f"Using existing raw data: {RAW_DATA_FILE}")
 
         with RAW_DATA_FILE.open("r", encoding="utf-8") as f:

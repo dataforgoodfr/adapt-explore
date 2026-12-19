@@ -13,6 +13,7 @@ from lxml import html
 from trafilatura import extract
 
 from common.contracts import RawBatch
+from common.utils import TextClassifier, CATEGORIES
 
 class BaseDriver(ABC):
     @abstractmethod
@@ -36,10 +37,10 @@ class BaseTextProcessor(ABC):
         model_name: str = "fr_core_news_sm",
     ):
         self.nlp = nlp if nlp is not None else spacy.load(model_name)
-        #self.keyword_model = KeyBERT("paraphrase-multilingual-MiniLM-L12-v2") # for french
+        self.bert_model = KeyBERT("paraphrase-multilingual-MiniLM-L12-v2") # for french (rather then using lemma use diversity=0.7)
         self.yake_model = yake.KeywordExtractor(
             lan="fr",
-            n=1,              # Taille maximale des expressions
+            n=1,              # Taille maximale des expressions (1 mot)
             top=10,
             dedupLim=0.9,
             dedupFunc="seqm",
@@ -63,35 +64,41 @@ class BaseTextProcessor(ABC):
         # Source-specific extraction
         data = self.extract(tree, doc)
 
-        # KeyBERT
-        """
-        keywords_bert = self.keyword_model.extract_keywords(
+        # KeyBERT (Not in use, work in progress)
+        keywords_bert = self.bert_model.extract_keywords(
             text,
             keyphrase_ngram_range=(1, 1),
-            top_n=15,
+            top_n=10,
             stop_words=list(STOP_WORDS)
         )
-        """
 
         # Yake
         keywords_yake = self.yake_model.extract_keywords(text)
 
+        # Sentence Embedding Classifier (Not in use, work in progress)
+        classifier = TextClassifier()
+        result = classifier.classify(
+            text,
+            CATEGORIES["type_initiative"] # Just an example
+        )
+
         # Cleaning (using lemma)
-        #keywords_bert = self.clean_keywords(keywords_bert)
+        keywords_bert = self.clean_keywords(keywords_bert)
         keywords_yake = self.clean_keywords(keywords_yake)
 
         data.update({
             "text": text,
-            "keywords_yake": keywords_yake,
-            # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT 
-        })
+            "keywords_yake": keywords_yake, # Don't know if needed
+            "keywords_bert": keywords_bert, # Don't know if needed
+            # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT
+            "sentence_emb_example": result["label"] if result["label"] else result["candidates"] # Score => consine similarity
+        }) # Combine sentence and regex results
 
         return self.normalize(data)
 
     def clean_keywords(self, keywords: list) -> list:
         cleaned = []
         seen_lemmas = set()
-
         for keyword, score in keywords:
             keyword_doc = self.nlp(keyword)
 
@@ -114,7 +121,6 @@ class BaseTextProcessor(ABC):
                 continue
 
             seen_lemmas.add(lemma)
-
             cleaned.append(keyword.lower())
 
         return cleaned

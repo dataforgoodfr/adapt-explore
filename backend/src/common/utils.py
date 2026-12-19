@@ -1,10 +1,14 @@
 import re
+import json
 import unicodedata
 import scrapy
+import numpy as np
 
-import json
 from pathlib import Path
 from scrapy.item import Item
+
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
 
 # ********************************
 # SCRAPY ITEMS 
@@ -453,6 +457,14 @@ ALEAS_REGEX = {
     ],
 }
 
+TEL_REGEX = re.compile(
+    r"(?<!\d)(?:\+33|0033|0)[\s.\-]?[1-9]"
+    r"(?:[\s.\-]?\d{2}){4}(?!\d)"
+)
+MAIL_REGEX = re.compile(
+    r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}",
+    re.IGNORECASE
+)
 
 # Find Match
 def regex_matches(text, rules):
@@ -721,3 +733,69 @@ QUESTIONS =  {
     **ALEAS_QUESTIONS,
     **OTHER_QUESTIONS,
 }
+
+# ********************************
+# SENTENCE EMBEDDING Classifier (work on it), should merge with LAYA QUESTIONS
+# ********************************
+
+CATEGORIES = { # Improve classes
+    "type_initiative": [
+        "outil ou service",
+        "initiative de terrain",
+        "source d'information",
+        "guide ou méthode",
+        "entreprise",
+    ],
+    "domaine": [
+        "bâtiment",
+        "gestion de l'eau",
+        "agriculture et alimentation",
+        "biodiversité et forêt",
+        "urbanisme et espace public",
+        "santé et social",
+    ],
+}
+class TextClassifier:
+
+    def __init__(self):
+        self.model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+
+    def classify(self, 
+        text: str, 
+        categories: list[str], 
+        threshold: float = 0.05
+        ):
+        text_embedding = self.model.encode([text])
+        category_embeddings = self.model.encode(categories)
+
+        similarities = cosine_similarity(
+            text_embedding, category_embeddings
+        )[0]
+
+        candidates = sorted(
+            [
+                {"label": label, "score": float(score)}
+                for label, score in zip(categories, similarities)
+            ],
+            key=lambda x: x["score"],
+            reverse=True,
+        )
+
+        best = candidates[0]
+        second_best = candidates[1]
+
+        discrepancy = best["score"] - second_best["score"]
+
+        if discrepancy >= threshold:
+            return {
+                "label": best["label"],
+                "score": best["score"],
+                "discrepancy": float(discrepancy),
+            }
+
+        return {
+            "label": None,
+            "score": None,
+            "discrepancy": float(discrepancy),
+            "candidates": candidates,
+        }
