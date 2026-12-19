@@ -2,15 +2,17 @@ import re
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 
-from common.contracts import RawBatch
-
 import spacy
-
-from spacy.language import Language
 from spacy.tokens import Doc
+from spacy.lang.fr.stop_words import STOP_WORDS
 
 from lxml import html
 from trafilatura import extract
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+from common.contracts import RawBatch
+
 class BaseDriver(ABC):
     @abstractmethod
     def validate_config(self, config: dict) -> None:
@@ -43,20 +45,29 @@ class BaseTextProcessor(ABC):
             include_comments=False,
             include_tables=True,
             include_links=False,
-            favor_precision=True,
+            favor_recall=True,
         ) or ""
 
         text = self.clean_text(text)
-
         doc = self.nlp(text)
 
         # Source-specific extraction
         data = self.extract(tree, doc)
 
         # Common linguistic metadata
+        vectorizer = TfidfVectorizer(
+                    lowercase=True,
+                    strip_accents="unicode",
+                    stop_words= list(STOP_WORDS),
+                    ngram_range=(1, 2),
+                    max_features=100
+                )# TF-IDF (https://www.datarockstars.ai/tout-savoir-sur-tf-idf/)
+
         data.update({
             "text": text,
             # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT
+            # "tf-idf": vectorizer.fit_transform(text) # import pdb; pdb.set_trace()
+ 
         })
 
         return self.normalize(data)

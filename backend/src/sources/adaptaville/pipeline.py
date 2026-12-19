@@ -2,19 +2,21 @@
 STILL WORK IN PROGRESS
 """
 import re
+import json
 import logging
 
-from .driver import AdaptavilleDriver
 from collections.abc import Iterator
 
-from common.utils import InitiativeItem
-from common.base import BaseTextProcessor
 from spacy.tokens import Doc
 
 from pathlib import Path
 from tqdm import tqdm
 
 from .validation import validate_raw_record
+from .driver import AdaptavilleDriver
+from common.contracts import RawBatch
+from common.utils import InitiativeItem
+from common.base import BaseTextProcessor
 from common.utils import (
     ALEAS_REGEX,
     DOMAINE_REGEX,
@@ -27,6 +29,9 @@ from common.utils import (
 )
 
 logger = logging.getLogger(__name__)
+ROOT = Path(__file__).resolve().parents[2]
+RAW_DATA_FILE = ROOT / "data" / "raw" / "adaptaville.json"
+PROCESSED_DATA_FILE = ROOT / "data" / "processed" / "adaptaville.json"
 class AdaptavilleProcessor(BaseTextProcessor):
 
     def __init__(self, nlp=None, logger=None):
@@ -128,7 +133,6 @@ class AdaptavilleProcessor(BaseTextProcessor):
 
         # Application domain
         domaine_raw = []
-
         if description_elements:
             domaine_raw = description_elements[0].xpath(
                 './/b[preceding-sibling::text()[contains(., "Domaine")]]/text()'
@@ -199,6 +203,7 @@ class AdaptavilleProcessor(BaseTextProcessor):
                                     key=lambda k: len(initiative_matches[k]),
                                     default=None
                                 )
+
         # ------------------------------------------
         # Type porteur initiative
         # ------------------------------------------
@@ -261,6 +266,7 @@ class AdaptavilleProcessor(BaseTextProcessor):
         # ------------------------------------------
         risk_evidence = data.get("aleas_raw") or []
 
+        """ Pour autres site web
         if not risk_evidence:
             risk_evidence = description
 
@@ -273,6 +279,20 @@ class AdaptavilleProcessor(BaseTextProcessor):
         data["aleas_candidates_regex"] = risk_candidates
         data["aleas_regex_matches"] = risk_matches
         data["aleas"] = risk_candidates
+        """
+
+        # Plus simple mapping selon aleas du site (https://www.adaptaville.fr/alea-climatique)
+        mapping_aleas = {"canicules":"Canicule et chaleur",
+                         "fortes précitipations":"Inondation pluviale",
+                         "inodations":"Inondation fluviale",
+                         "sécheresse":"Sécheresse"}
+        
+        aleas = []
+        for risk in risk_evidence:
+            if risk in mapping_aleas.keys():
+                aleas.append(mapping_aleas.get(risk)) 
+
+        data["aleas"] = aleas
         return data
 
     
@@ -283,7 +303,6 @@ class AdaptavillePipeline:
         self.processor = AdaptavilleProcessor()
 
     def process_batch(self, batch) -> Iterator[InitiativeItem]:
-
         for raw_record in tqdm(batch.records,  desc="Processing records"):
             validate_raw_record(raw_record)
             if raw_record["scraping_status"] != "success":
@@ -344,23 +363,49 @@ class AdaptavillePipeline:
 
 
 def run():
-    driver = AdaptavilleDriver()
+
     pipeline = AdaptavillePipeline()
 
-    config = {"start_url": "https://www.adaptaville.fr/carte", "batch_size": 50}
-    driver.validate_config(config)
-
     initiatives = []
-    if driver.healthcheck(config):
+    if RAW_DATA_FILE.exists():
+        print(f"Using existing raw data: {RAW_DATA_FILE}")
+
+        with RAW_DATA_FILE.open("r", encoding="utf-8") as f:
+            raw_data = json.load(f) 
+
+        raw_batch = RawBatch(
+            records=raw_data,
+            meta={
+                "source": "adaptaville",
+                "batch_index": 0,
+                "batch_size": len(raw_data),
+            },
+        )
+
+        initiatives.extend(pipeline.process_batch(raw_batch))
+
+    else:
+        print("Raw data not found. Starting collection...")
+
+        driver = AdaptavilleDriver()
+
+        config = {
+            "start_url": "https://www.adaptaville.fr/carte",
+            "batch_size": 50,
+        }
+
+        driver.validate_config(config)
+
+        if not driver.healthcheck(config):
+            raise RuntimeError("Adaptaville driver healthcheck failed")
+
         for raw_batch in driver.fetch(config):
             initiatives.extend(pipeline.process_batch(raw_batch))
-    else:
-        raise RuntimeError("Adaptaville driver healthcheck failed")
 
-    output_path = Path("data/processed/adaptaville.json")
-    save_processed(initiatives, output_path)
+    # Save processed data
+    save_processed(initiatives, PROCESSED_DATA_FILE)
+    print(f"Saved {len(initiatives)} initiatives to {PROCESSED_DATA_FILE}")
 
-    print(f"Saved {len(initiatives)} initiatives to {output_path}")
 
 if __name__ == "__main__":
     run()

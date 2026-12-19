@@ -15,6 +15,9 @@ from .validation import validate_config
 
 
 logger = logging.getLogger(__name__)
+ROOT = Path(__file__).resolve().parents[2]
+RAW_DATA_DIR = ROOT / "data" / "raw"
+PROCESSED_DATA_DIR = ROOT / "data" / "processed"
 
 class AdaptavilleDriver(BaseDriver):
 
@@ -25,9 +28,9 @@ class AdaptavilleDriver(BaseDriver):
 
         self.validate_config(config)
 
-         # Create data directories
-        Path("data/raw").mkdir(parents=True, exist_ok=True)
-        Path("data/processed").mkdir(parents=True, exist_ok=True)
+        # Create data directories (S3 not yet implemented)
+        RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
         raw_records = []
         def collect_item(item, response, spider):
