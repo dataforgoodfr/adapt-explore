@@ -390,25 +390,21 @@ ALEAS_REGEX = {
     ],
 
     "Inondation pluviale": [
-        r"\bfortes precipitations" # Adaptaville (adapt for exact match)
-        """
+        r"\bfortes precipitations",
         r"\binondation(?:s)? pluviale(?:s)?\b",
         r"\bruissellement urbain\b",
         r"\bruissellement des eaux pluviales\b",
         r"\bdebordement des reseaux d'assainissement\b",
         r"\bgestion des eaux pluviales\b",
-        """
     ],
 
     "Inondation fluviale": [
-        r"\binondations" # Adaptaville (adapt for exact match)
-        """
+        r"\binondations",
         r"\bcrues? des (?:fleuves?|rivieres?|cours d'eau)\b",
         r"\bdebordement des cours d'eau\b",
         r"\binondation fluviale\b",
         r"\bcrues? fluviales?\b",
         r"\bdebordement des rivieres\b",
-        """
     ],
 
     "Submersion marine et érosion côtière": [
@@ -485,10 +481,8 @@ def unique_label(matches):
 
 
 # ********************************
-# JEV LIKE CLASSIFICATION
+# JEV LIKE CLASSIFICATION (Working progress)
 # ********************************
-# Move this to choice <=
-
 RISK_DEFINITIONS = {
     "Transversal": (
         "Au moins deux risques naturels distincts sont traités dans "
@@ -558,13 +552,7 @@ def make_risk_question(label, definition):
         }
     }
 
-
-RISK_QUESTIONS = {
-    label: make_risk_question(label, definition)
-    for label, definition in RISK_DEFINITIONS.items()
-}
-
-QUESTIONS = {
+ALEAS_QUESTIONS = {
     label: make_risk_question(label, definition)
     for label, definition in RISK_DEFINITIONS.items()
 }
@@ -729,4 +717,7 @@ OTHER_QUESTIONS = {
     }
 }
 
-QUESTIONS.update(OTHER_QUESTIONS)
+QUESTIONS =  {
+    **ALEAS_QUESTIONS,
+    **OTHER_QUESTIONS,
+}
