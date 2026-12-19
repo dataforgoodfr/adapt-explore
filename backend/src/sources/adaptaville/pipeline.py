@@ -262,8 +262,6 @@ class AdaptavilleProcessor(BaseTextProcessor):
             if risk in mapping_aleas.keys():
                 aleas.append(mapping_aleas.get(risk)) 
 
-        import pdb; pdb.set_trace()
-
         data["aleas"] = aleas
         return data
 
