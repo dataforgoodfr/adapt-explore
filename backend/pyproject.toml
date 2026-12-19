@@ -15,6 +15,7 @@ dependencies = [
     "ipython>=8.31.0",
     "ipython-sql>=0.5.0",
     "jupysql>=0.10.17",
+    "keybert>=0.9.0",
     "laya>=0.6.0",
     "matplotlib>=3.10.0",
     "pandas>=2.2.3",
@@ -27,6 +28,7 @@ dependencies = [
     "spacy>=3.8.21",
     "tqdm>=4.70.1",
     "trafilatura>=2.4.0",
+    "yake>=0.7.3",
 ]
 
 [tool.ty.environment]

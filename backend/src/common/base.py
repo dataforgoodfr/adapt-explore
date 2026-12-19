@@ -2,14 +2,15 @@ import re
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 
+import yake
 import spacy
 from spacy.tokens import Doc
 from spacy.lang.fr.stop_words import STOP_WORDS
 
+from keybert import KeyBERT
+
 from lxml import html
 from trafilatura import extract
-
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 from common.contracts import RawBatch
 
@@ -35,6 +36,14 @@ class BaseTextProcessor(ABC):
         model_name: str = "fr_core_news_sm",
     ):
         self.nlp = nlp if nlp is not None else spacy.load(model_name)
+        #self.keyword_model = KeyBERT("paraphrase-multilingual-MiniLM-L12-v2") # for french
+        self.yake_model = yake.KeywordExtractor(
+            lan="fr",
+            n=1,              # Taille maximale des expressions
+            top=10,
+            dedupLim=0.9,
+            dedupFunc="seqm",
+        )
 
     def process(self, html_content: str) -> dict:
 
@@ -54,23 +63,61 @@ class BaseTextProcessor(ABC):
         # Source-specific extraction
         data = self.extract(tree, doc)
 
-        # Common linguistic metadata
-        vectorizer = TfidfVectorizer(
-                    lowercase=True,
-                    strip_accents="unicode",
-                    stop_words= list(STOP_WORDS),
-                    ngram_range=(1, 2),
-                    max_features=100
-                )# TF-IDF (https://www.datarockstars.ai/tout-savoir-sur-tf-idf/)
+        # KeyBERT
+        """
+        keywords_bert = self.keyword_model.extract_keywords(
+            text,
+            keyphrase_ngram_range=(1, 1),
+            top_n=15,
+            stop_words=list(STOP_WORDS)
+        )
+        """
+
+        # Yake
+        keywords_yake = self.yake_model.extract_keywords(text)
+
+        # Cleaning (using lemma)
+        #keywords_bert = self.clean_keywords(keywords_bert)
+        keywords_yake = self.clean_keywords(keywords_yake)
 
         data.update({
             "text": text,
-            # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT
-            # "tf-idf": vectorizer.fit_transform(text) # import pdb; pdb.set_trace()
- 
+            "keywords_yake": keywords_yake,
+            # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT 
         })
 
         return self.normalize(data)
+
+    def clean_keywords(self, keywords: list) -> list:
+        cleaned = []
+        seen_lemmas = set()
+
+        for keyword, score in keywords:
+            keyword_doc = self.nlp(keyword)
+
+            tokens = [
+                token for token in keyword_doc
+                if not token.is_stop
+                and not token.is_punct
+                and token.lemma_.lower() != "adaptaville"
+            ]
+
+            if not tokens:
+                continue
+
+            lemma = " ".join(
+                token.lemma_.lower()
+                for token in tokens
+            )
+
+            if lemma in seen_lemmas:
+                continue
+
+            seen_lemmas.add(lemma)
+
+            cleaned.append(keyword.lower())
+
+        return cleaned
 
     @staticmethod
     def clean_text(text: str) -> str:
