@@ -735,65 +735,83 @@ QUESTIONS =  {
 }
 
 # ********************************
-# SENTENCE EMBEDDING Classifier (work on it), should merge with LAYA QUESTIONS
+# SENTENCE EMBEDDING Classifier
 # ********************************
 
-CATEGORIES = { # Improve classes
-    "type_initiative": [
-        "outil ou service",
-        "initiative de terrain",
-        "source d'information",
-        "guide ou méthode",
-        "entreprise",
-    ],
-    "domaine": [
-        "bâtiment",
-        "gestion de l'eau",
-        "agriculture et alimentation",
-        "biodiversité et forêt",
-        "urbanisme et espace public",
-        "santé et social",
-    ],
-}
-class TextClassifier:
+class SentenceEmbeddingClassifier:
 
-    def __init__(self):
-        self.model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+    def __init__(
+        self,
+        model_name="paraphrase-multilingual-MiniLM-L12-v2",
+        threshold=0.05,
+    ):
+        self.model = SentenceTransformer(model_name)
+        self.threshold = threshold
 
-    def classify(self, 
-        text: str, 
-        categories: list[str], 
-        threshold: float = 0.05
-        ):
-        text_embedding = self.model.encode([text])
-        category_embeddings = self.model.encode(categories)
+        # Precompute category embeddings
+        self.category_embeddings = {}
 
-        similarities = cosine_similarity(
-            text_embedding, category_embeddings
-        )[0]
+        for field, question in OTHER_QUESTIONS.items(): # LAYA QUESTIONS (maybe change in the future)
+            criteria = question["criteria"]
+            labels = list(criteria.keys()) # ex. type_initiative
+            descriptions = list(criteria.values())
+
+            embeddings = self.model.encode(
+                descriptions,
+                normalize_embeddings=True
+            )
+
+            self.category_embeddings[field] = {
+                "labels": labels,
+                "embeddings": embeddings,
+            }
+
+    def classify(self, text: str, field: str) -> dict:
+
+        if field not in self.category_embeddings: # Embedding associated to class
+            raise ValueError(f"Unknown classification field: {field}")
+
+        text_embedding = self.model.encode(
+            text,
+            normalize_embeddings=True
+        )
+
+        categories = self.category_embeddings[field]
+
+        similarities = np.dot(
+            categories["embeddings"],
+            text_embedding
+        )
 
         candidates = sorted(
             [
-                {"label": label, "score": float(score)}
-                for label, score in zip(categories, similarities)
+                {
+                    "label": label,
+                    "score": float(score), # cosine similarity
+                }
+                for label, score in zip(
+                    categories["labels"],
+                    similarities
+                )
             ],
             key=lambda x: x["score"],
             reverse=True,
         )
 
+
+        # Checking if discrepancy between two category is greater than threshold
         best = candidates[0]
         second_best = candidates[1]
-
         discrepancy = best["score"] - second_best["score"]
-
-        if discrepancy >= threshold:
+        if discrepancy >= self.threshold:
             return {
                 "label": best["label"],
                 "score": best["score"],
                 "discrepancy": float(discrepancy),
             }
 
-        return {
+        # Return None as result
+        return { 
             "label": None,
             "score": None,
             "discrepancy": float(discrepancy),
