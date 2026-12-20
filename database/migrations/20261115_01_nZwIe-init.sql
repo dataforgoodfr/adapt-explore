@@ -47,10 +47,6 @@ CREATE TABLE initiatives (
   domaines text,
   type_porteur_initiative text,
   nom_porteur text,
-  pays integer REFERENCES pays,
-  region integer REFERENCES regions,
-  departement integer REFERENCES departements,
-  ville integer REFERENCES villes,
   echelle_territorial text
 );
 
@@ -92,7 +88,7 @@ CREATE TABLE sources (
 
 CREATE TABLE tasks (
   id serial CONSTRAINT tasks_pk PRIMARY KEY,
-  source_id integer NOT NULL UNIQUE,
+  source_id integer NOT NULL REFERENCES sources,
   nom text NOT NULL,
   next_run timestamp,
   last_run timestamp,
