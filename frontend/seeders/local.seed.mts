@@ -1,8 +1,11 @@
 import { exit } from "node:process";
 import { parseArgs } from "node:util";
+import { drizzle } from "drizzle-orm/node-postgres";
 import { reset, seed } from "drizzle-seed";
-import { db } from "@/db/client";
+import { relations } from "@/db/relations";
 import * as schema from "@/db/schema";
+
+export const db = drizzle(process.env.DATABASE_URL as string, { relations });
 
 const args = parseArgs({
   options: {
