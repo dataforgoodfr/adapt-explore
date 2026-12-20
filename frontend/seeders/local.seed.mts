@@ -7,6 +7,8 @@ import * as schema from "@/db/schema";
 
 export const db = drizzle(process.env.DATABASE_URL as string, { relations });
 
+const { sources, tasks, tasksJobs, tasksJobsSummaries, ...seedSchema } = schema;
+
 const args = parseArgs({
   options: {
     up: {
@@ -24,7 +26,29 @@ const args = parseArgs({
 async function up() {
   console.log("Starting database seeding...");
   try {
-    await seed(db, schema);
+    await seed(db, seedSchema).refine((funcs) => ({
+      pays: {
+        columns: {
+          geometrie: funcs.default({
+            defaultValue: "((0,0),(1,0),(1,1),(0,1),(0,0))",
+          }),
+        },
+      },
+      regions: {
+        columns: {
+          geometrie: funcs.default({
+            defaultValue: "((0,0),(1,0),(1,1),(0,1),(0,0))",
+          }),
+        },
+      },
+      departements: {
+        columns: {
+          geometrie: funcs.default({
+            defaultValue: "((0,0),(1,0),(1,1),(0,1),(0,0))",
+          }),
+        },
+      },
+    }));
     console.log("Database seeded successfully");
   } catch (error) {
     console.error("Error seeding database:", error);
