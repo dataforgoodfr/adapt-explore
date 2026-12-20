@@ -11,9 +11,11 @@ from keybert import KeyBERT
 
 from lxml import html
 from trafilatura import extract
+from trafilatura.metadata import extract_metadata
+
 
 from common.contracts import RawBatch
-from common.utils import TextClassifier, CATEGORIES
+from common.utils import SentenceEmbeddingClassifier
 
 class BaseDriver(ABC):
     @abstractmethod
@@ -37,7 +39,7 @@ class BaseTextProcessor(ABC):
         model_name: str = "fr_core_news_sm",
     ):
         self.nlp = nlp if nlp is not None else spacy.load(model_name)
-        self.bert_model = KeyBERT("paraphrase-multilingual-MiniLM-L12-v2") # for french (rather then using lemma use diversity=0.7)
+        # self.bert_model = KeyBERT("paraphrase-multilingual-MiniLM-L12-v2") # for french (rather then using lemma use diversity=0.7)
         self.yake_model = yake.KeywordExtractor(
             lan="fr",
             n=1,              # Taille maximale des expressions (1 mot)
@@ -45,10 +47,12 @@ class BaseTextProcessor(ABC):
             dedupLim=0.9,
             dedupFunc="seqm",
         )
+        self.classifier = SentenceEmbeddingClassifier(threshold=0.05)
 
     def process(self, html_content: str) -> dict:
 
         tree = html.fromstring(html_content)
+        metadata = extract_metadata(html_content)
 
         text = extract(
             html_content,
@@ -65,33 +69,46 @@ class BaseTextProcessor(ABC):
         data = self.extract(tree, doc)
 
         # KeyBERT (Not in use, work in progress)
+        """
         keywords_bert = self.bert_model.extract_keywords(
             text,
             keyphrase_ngram_range=(1, 1),
             top_n=10,
             stop_words=list(STOP_WORDS)
         )
+        """
 
         # Yake
         keywords_yake = self.yake_model.extract_keywords(text)
 
         # Sentence Embedding Classifier (Not in use, work in progress)
-        classifier = TextClassifier()
-        result = classifier.classify(
-            text,
-            CATEGORIES["type_initiative"] # Just an example
-        )
-
+        sent_emb_class = {}
+        fields = [
+            "type_initiative",
+            "type_porteur_initiative",
+            "maturite",
+            "domaine",
+        ]
+        
+        for field in fields:
+            results =  self.classifier.classify(
+                text=text,
+                field=field,
+            )
+            sent_emb_class.update({field: results["label"] if results["label"] else results["candidates"]})
+            
         # Cleaning (using lemma)
-        keywords_bert = self.clean_keywords(keywords_bert)
+        #keywords_bert = self.clean_keywords(keywords_bert)
         keywords_yake = self.clean_keywords(keywords_yake)
 
         data.update({
             "text": text,
+            "date": metadata.date,
+            "description": metadata.description,
             "keywords_yake": keywords_yake, # Don't know if needed
-            "keywords_bert": keywords_bert, # Don't know if needed
+            #"keywords_bert": keywords_bert, # Don't know if needed
             # "entities": self.extract_entities(doc), NOT NEEDED FOR THE MOMENT
-            "sentence_emb_example": result["label"] if result["label"] else result["candidates"] # Score => consine similarity
+            "sentence_embedding_class": sent_emb_class # Score => consine similarity
         }) # Combine sentence and regex results
 
         return self.normalize(data)
