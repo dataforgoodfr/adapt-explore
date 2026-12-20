@@ -18,7 +18,6 @@ from common.contracts import RawBatch
 from common.utils import InitiativeItem
 from common.base import BaseTextProcessor
 from common.utils import (
-    ALEAS_REGEX,
     DOMAINE_REGEX,
     PORTEUR_REGEX,
     MATURITE_REGEX,
@@ -50,16 +49,6 @@ class AdaptavilleProcessor(BaseTextProcessor):
         type_initiative_raw = [
             x.strip().lower() for x in type_initiative_raw if x.strip()
         ]
-
-        # Description
-        description_elements = tree.xpath(
-            '//*[@id="texte-description"]'
-        )
-
-        description = (
-            " ".join(description_elements[0].text_content().split())
-            if description_elements else None
-        )
 
         # External URLs
         articles = tree.xpath(
@@ -122,6 +111,11 @@ class AdaptavilleProcessor(BaseTextProcessor):
         ))
 
         # Application domain
+
+        description_elements = tree.xpath(
+            '//*[@id="texte-description"]'
+        )
+
         domaine_raw = []
         if description_elements:
             domaine_raw = description_elements[0].xpath(
@@ -132,22 +126,16 @@ class AdaptavilleProcessor(BaseTextProcessor):
                 x.strip().lower() for x in domaine_raw if x.strip()
             ))
 
-        # Date
-        date_elements = tree.xpath('//input[@id="date-publication"]/@value')
-        date = date_elements[0] if date_elements else None
-
         return {
             "type_initiative_raw": type_initiative_raw,
             "type_porteur_initiative_raw": type_porteur_raw,
             "domaine_raw": domaine_raw,
             "aleas_raw": aleas_raw,
-            "description": description,
             "url": urls,
             "image_url": image_url,
             "localisation": localisation,
             "email": email,
             "contact": contact,
-            "date": date,
         }
     
     def normalize(self, data: dict) -> dict:
@@ -225,7 +213,7 @@ class AdaptavilleProcessor(BaseTextProcessor):
         domain_matches = regex_matches(domain_evidence, DOMAINE_REGEX)
 
         if not domain_matches:
-            domain_matches = regex_matches(description, DOMAINE_REGEX)
+            domain_matches = regex_matches(text, DOMAINE_REGEX)
 
         data["domaine_candidates_regex"] = list(domain_matches)
         data["domaine_regex_matches"] = domain_matches
@@ -318,7 +306,8 @@ class AdaptavillePipeline:
                 item["email"] = extracted.get("email")
                 item["contact"] = extracted.get("contact")
                 item["date"] = extracted.get("date")
-                item["text"] = "" # extracted.get("text") FOR the moment
+                item["text"] = extracted.get("text")
+                import pdb; pdb.set_trace()
 
                 item["source"] = raw_record["source"]
                 item["scraping_status"] = "success"
