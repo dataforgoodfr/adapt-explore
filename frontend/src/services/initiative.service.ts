@@ -1,7 +1,15 @@
 import { asc, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { cacheLife } from "next/cache";
 import { db } from "@/db/client";
-import { aleas, initiatives, localisations } from "@/db/schema";
+import {
+  aleas,
+  aleasInitiatives,
+  initiatives,
+  regions,
+  regionsInitiatives,
+  villes,
+  villesInitiatives,
+} from "@/db/schema";
 
 export type CategoryCount = { label: string; count: number };
 
@@ -25,7 +33,7 @@ async function groupedByAleas(): Promise<CategoryCount[]> {
   return await db
     .select({ label: aleas.nom, count })
     .from(aleas)
-    .innerJoin(initiatives, eq(initiatives.aleaId, aleas.id))
+    .innerJoin(aleasInitiatives, eq(aleasInitiatives.aleaId, aleas.id))
     .groupBy(aleas.nom)
     .orderBy(desc(count), asc(aleas.nom));
 }
@@ -33,11 +41,15 @@ async function groupedByAleas(): Promise<CategoryCount[]> {
 async function groupedByTerritoires(): Promise<CategoryCount[]> {
   "use cache";
   cacheLife("seconds");
-  const label = sql<string>`coalesce(${localisations.region}, 'France entière')`;
+  const label = sql<string>`coalesce(${regions.nom}, 'France entière')`;
   return await db
     .select({ label, count })
     .from(initiatives)
-    .leftJoin(localisations, eq(initiatives.localisation, localisations.id))
+    .leftJoin(
+      regionsInitiatives,
+      eq(regionsInitiatives.initiativeId, initiatives.id),
+    )
+    .leftJoin(regions, eq(regions.id, regionsInitiatives.regionId))
     .groupBy(label)
     .orderBy(desc(count), asc(label));
 }
@@ -61,11 +73,16 @@ async function randomInitiatives(limit = 3): Promise<InitiativeSummary[]> {
       typeInitiative: initiatives.typeInitiative,
       nomPorteur: initiatives.nomPorteur,
       alea: aleas.nom,
-      ville: localisations.ville,
+      ville: villes.nom,
     })
     .from(initiatives)
-    .leftJoin(aleas, eq(initiatives.aleaId, aleas.id))
-    .leftJoin(localisations, eq(initiatives.localisation, localisations.id))
+    .leftJoin(aleasInitiatives, eq(aleasInitiatives.aleaId, initiatives.id))
+    .leftJoin(
+      villesInitiatives,
+      eq(villesInitiatives.initiativeId, initiatives.id),
+    )
+    .leftJoin(aleas, eq(aleas.id, aleasInitiatives.aleaId))
+    .leftJoin(villes, eq(villes.id, villesInitiatives.villeId))
     .where(isNotNull(initiatives.titre))
     .orderBy(sql`random()`)
     .limit(limit);
