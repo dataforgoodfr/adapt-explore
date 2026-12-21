@@ -16,9 +16,12 @@ dependencies = [
     "jupysql>=0.10.17",
     "matplotlib>=3.10.0",
     "pandas>=2.2.3",
+    "pandera[io]>=0.36.0",
+    "psycopg[binary]>=3.3.9",
     "pytest>=9.2.0",
     "python-dotenv>=1.2.4",
     "requests>=2.32.3",
+    "sqlalchemy>=2.0.44",
 ]
 
 [tool.ty.environment]
@@ -26,7 +29,15 @@ root = ["./src"]
 
 [dependency-groups]
 dev = [
+    "ipdb>=0.13.13",
+    "pdbpp>=0.12.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
     "ty>=0.0.97",
 ]
+
+[tool.uv]
+package = true
+
+[project.scripts]
+csv-adapt-pipeline = "sources.csv_adapt.pipeline:main"

@@ -20,7 +20,7 @@ def run(url: str):
     driver.validate_config(config)
 
     # Création des variables nécessaires à la future clé du versement dans S3
-    run_id = str(uuid.uuid4()) # ex: f47ac10b-58cc-4372-a567-01dcbd305780
+    run_id = str(uuid.uuid4())  # ex: f47ac10b-58cc-4372-a567-01dcbd305780
     started_at = datetime.now(UTC).strftime("%Y-%m-%dT%H%M%SZ")
 
     # Pour le manifeste
@@ -34,5 +34,5 @@ def run(url: str):
 
     # Création du manifeste qui sert à manifester la réussite du versement
     upload_manifest(config["source"], started_at, run_id, uploaded_keys, url)
-    
+
     print("Fait ! Les données sont dans le S3.")
