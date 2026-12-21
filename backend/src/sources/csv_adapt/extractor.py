@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
+import pandera as pa
 
 from common.raw_store import s3_connect
 
@@ -33,29 +34,26 @@ class CSVLoader:
             csv_content = self.s3.get_object(Bucket=self.bucket, Key=csv_file)["Body"]
         except Exception:
             logger.exception(f"Cannot retrieve content for file {csv_file}")
+            return pd.DataFrame()
 
         return pd.read_csv(csv_content)
 
-    def load(self, csv_list: list | None = None):
+    def load(self, csv_paths: list):
         """
         Insère les données des fichiers CSV dans la base
         """
+        validation_errors = []
 
-        # Si aucune liste n'est fourni on charge le fichier le plus récent
-        if not csv_list:
-            if not (
-                files_list := self.s3.list_objects(Bucket=self.bucket).get("Contents")
-            ):
-                csv_list = []
-            else:
-                files_list.sort(key=lambda x: x["LastModified"])
-                csv_list = [files_list[-1]["Key"]]
+        for csv_file in csv_paths:
+            if (df := self.get_csv(csv_file)).empty:
+                continue
 
-        for csv_file in csv_list:
-            df = self.get_csv(csv_file)
-
-            # Valide les données du fichier CSV
-            initiative_schema.validate(df)
+            try:
+                # Valide les données du fichier CSV
+                initiative_schema.validate(df, lazy=True)
+            except pa.errors.SchemaErrors as err:
+                validation_errors.append((err.message, err.failure_cases))
+                continue
 
             try:
                 df.to_sql("initiatives", self.engine, if_exists="append", index=False)
@@ -63,6 +61,8 @@ class CSVLoader:
                 logger.exception("Error when inserting data:")
 
             logger.info(f"Loaded {df.shape[0]} in the database")
+
+        return validation_errors
 
     def update(self):
         """

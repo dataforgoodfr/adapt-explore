@@ -40,4 +40,4 @@ dev = [
 package = true
 
 [project.scripts]
-csv-pipeline = "sources.csv.pipeline:run"
+csv-adapt-pipeline = "sources.csv_adapt.pipeline:main"

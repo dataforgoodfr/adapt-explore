@@ -87,8 +87,8 @@ initiative_schema = pa.DataFrameSchema(
         "liens": pa.Column(
             str,
             checks=pa.Check.str_matches(URI_PATTERN),
-            nullable=True,
-            required=False,
+            nullable=False,
+            required=True,
         ),
         "type_initiative": pa.Column(
             str,
