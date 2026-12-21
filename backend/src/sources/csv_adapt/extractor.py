@@ -2,10 +2,11 @@ import logging
 import os
 
 import pandas as pd
-from common.raw_store import S3_CLIENT
 from dotenv import load_dotenv
 from pandera.errors import SchemaErrors
 from sqlalchemy import create_engine
+
+from common.raw_store import S3_CLIENT
 
 from .validation import initiative_schema
 
