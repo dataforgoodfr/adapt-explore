@@ -1,7 +1,8 @@
+import argparse
+
 from common.setting import S3_BUCKET
 
 from .extractor import CSVLoader
-import argparse
 
 
 def run(csv_paths: list):

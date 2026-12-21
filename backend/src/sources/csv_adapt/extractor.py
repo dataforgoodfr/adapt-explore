@@ -2,15 +2,14 @@ import logging
 import os
 
 import pandas as pd
+from common.raw_store import S3_CLIENT
 from dotenv import load_dotenv
+from pandera.errors import SchemaErrors
 from sqlalchemy import create_engine
-import pandera as pa
-
-from common.raw_store import s3_connect
 
 from .validation import initiative_schema
 
-logger = logging.getLogger("raw_logger")
+logger = logging.getLogger("main_logger")
 
 load_dotenv()
 
@@ -20,7 +19,7 @@ class CSVLoader:
     Récupère des fichiers CSV depuis le stockage s3, les valide puis les charges dans la base Postges
     """
 
-    s3 = s3_connect()
+    s3 = S3_CLIENT
     engine = create_engine(os.environ["YOYO_DB"])
 
     def __init__(self, bucket):
@@ -51,7 +50,7 @@ class CSVLoader:
             try:
                 # Valide les données du fichier CSV
                 initiative_schema.validate(df, lazy=True)
-            except pa.errors.SchemaErrors as err:
+            except SchemaErrors as err:
                 validation_errors.append((err.message, err.failure_cases))
                 continue
 
