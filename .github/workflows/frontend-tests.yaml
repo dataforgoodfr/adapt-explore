@@ -29,3 +29,8 @@ jobs:
 
       - name: Test
         run: cd frontend && npm test
+
+      - name: Build
+        env:
+          DATABASE_URL: postgresql://admin:admin@localhost:5432/adapt_explore
+        run: cd frontend && npm run build
