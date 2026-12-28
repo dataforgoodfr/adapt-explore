@@ -4,21 +4,21 @@
 CREATE TABLE pays (
   id serial CONSTRAINT pays_pk PRIMARY KEY,
   nom text,
-  geometrie polygon
+  geometrie jsonb
 );
 
 CREATE TABLE regions (
   id serial CONSTRAINT regions_pk PRIMARY KEY,
   nom text,
-  code_region varchar(2),
-  geometrie polygon
+  code_region varchar(3),
+  geometrie jsonb
 );
 
 CREATE TABLE departements (
   id serial CONSTRAINT departements_pk PRIMARY KEY,
   nom text,
   code_departement VARCHAR(3),
-  geometrie polygon,
+  geometrie jsonb,
   id_region INTEGER REFERENCES regions
 );
 
